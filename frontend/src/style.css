@@ -177,7 +177,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 /* about extras */
 .sec.about { content-visibility: visible; }
-.facts-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 56px 0 0; }
+.facts-big { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 56px 0 0; }
 .facts-big div { border-top: 1px solid var(--line); padding-top: 14px; }
 .facts-big dt { font-size: clamp(2.6rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
 .facts-big dd { color: var(--muted); margin-top: 8px; max-width: 22ch; }
