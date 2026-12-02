@@ -2,17 +2,18 @@
     "profile": {
         "name": "Brendon Flores",
         "location": "Bongabong, Oriental Mindoro, Philippines",
-        "school": "IT student, Mindoro State University",
         "email": "brendonflores28@gmail.com",
         "phone": "09275528001",
+        "whatsapp": "+63 927 552 8001",
+        "whatsappUrl": "https://wa.me/639275528001",
         "roles": [
             "Social media manager",
             "Graphic designer",
             "Video editor",
-            "Full stack developer",
+            "Website creator",
             "IoT developer"
         ],
-        "intro": "I handle social media, design and video for small brands. I also build websites and IoT projects, but that's a separate line of work.",
+        "intro": "Freelance social media manager, graphic designer, video editor and website creator. I help brands show up online with content that looks good and gets noticed.",
         "links": [
             {
                 "label": "OnlineJobs.ph",
@@ -24,35 +25,72 @@
             }
         ]
     },
-    "about": {
-        "paragraphs": [
-            "I manage brand accounts. That means planning the content calendar, making the posts (graphics, thumbnails, short videos, now and then a book cover), writing the captions and keeping the voice the same from post to post.",
-            "On the technical side I build websites and work on embedded and IoT hardware. I'm studying IT at Mindoro State University, and most of my builds start as school or client projects.",
-            "I keep the two apart on purpose. One job is getting a brand seen. The other is building what runs behind it."
-        ]
-    },
-    "skills": [
+    "stages": [
         {
-            "title": "Social media and creative",
-            "text": "Social media management, content planning and scheduling, graphic design, video editing, thumbnails built to get clicked, book covers and interior pages."
+            "key": "social",
+            "title": "Social media",
+            "text": "Planning, scheduling and upkeep for your pages, so the brand stays active and consistent."
         },
         {
-            "title": "Technical",
-            "text": "Full stack web development, embedded systems and IoT."
+            "key": "design",
+            "title": "Graphic design",
+            "text": "Posts, ads and branded visuals that are clean and match your style."
+        },
+        {
+            "key": "edit",
+            "title": "Video editing",
+            "text": "Reels and short-form videos, turned around fast."
+        },
+        {
+            "key": "web",
+            "title": "Websites",
+            "text": "Sites that load fast, look sharp on any device and turn visitors into customers."
         }
     ],
+    "about": {
+        "label": "I'm in IT",
+        "paragraphs": [
+            "Hi, I'm Brendon Flores, a freelance social media manager, graphic designer, video editor and website creator. I help brands show up online with content that looks good and gets noticed, and with websites that turn visitors into customers.",
+            "I have 3 years of experience managing social media and creating content for clients around the world. I'm based in the Philippines, fluent in English and Tagalog, and I work remotely. You can hand me a brand and I'll keep it active, consistent and organized, with no constant check-ins needed."
+        ],
+        "facts": [
+            {
+                "n": "3",
+                "l": "Years managing social media"
+            },
+            {
+                "n": "2",
+                "l": "Languages: English and Tagalog"
+            },
+            {
+                "n": "100%",
+                "l": "Remote, ready to start right away"
+            }
+        ],
+        "why": [
+            "Reliable and easy to communicate with",
+            "Quick to learn your brand and how you work",
+            "Comfortable with time tracking tools like Hubstaff",
+            "Backed by a main and a backup internet connection"
+        ],
+        "availability": "Weekdays 6 PM to 12 AM PHT, and full-time on weekends. I can start right away."
+    },
     "tools": [
         {
-            "title": "Creative and social",
-            "text": "CapCut, Canva, Metricool, Meta Business Suite, MeisterTask, Listadum, Monday.com"
+            "title": "Content and design",
+            "text": "Canva, CapCut"
         },
         {
-            "title": "Technical",
-            "text": "VS Code, phpMyAdmin, Firestore, Arduino IDE, Windsurf, Laragon, Cisco Packet Tracer, Postman"
+            "title": "Scheduling and management",
+            "text": "Meta Business Suite, Metricool, Buffer"
         },
         {
-            "title": "AI",
-            "text": "Claude, ChatGPT, Gemini, Qwen Studio, HeyGen, Perplexity, Grok, Flow, ElevenLabs, Pepit"
+            "title": "Organization",
+            "text": "Notion"
+        },
+        {
+            "title": "Web development",
+            "text": "Laravel, Vue, React, Node.js, MySQL, PostgreSQL"
         }
     ],
     "experience": [
@@ -66,10 +104,10 @@
             ]
         },
         {
-            "role": "Full stack web developer",
+            "role": "Website creator",
             "points": [
                 "Built websites from design to database.",
-                "Worked on the front end, the back end and the database (Firestore)."
+                "Worked on the front end, the back end and the database."
             ]
         },
         {
@@ -94,48 +132,58 @@
                 "items": [
                     {
                         "name": "Social media management",
-                        "text": "I run the account from calendar to comments.",
-                        "list": "Content calendars, scheduling and posting, captions, community management, analytics"
-                    },
-                    {
-                        "name": "Content creation",
-                        "text": "Posts made for the feed.",
-                        "list": "Carousels, Reels, Stories, a consistent visual style"
-                    },
-                    {
-                        "name": "Thumbnail design",
-                        "text": "Thumbnails made to get the click.",
-                        "list": "YouTube thumbnails, social graphics, split layouts, bold type"
-                    },
-                    {
-                        "name": "Video editing",
-                        "text": "Ads, short-form and longer edits.",
-                        "list": "Motion graphics, subtitles and captions, color grading, sound design"
+                        "text": "I keep your pages active, consistent and organized.",
+                        "list": [
+                            "Content planning and calendars",
+                            "Scheduling and posting across your pages",
+                            "Page upkeep and consistent branding",
+                            "Organized workflows so nothing gets missed"
+                        ]
                     },
                     {
                         "name": "Graphic design",
-                        "text": "Posters, flyers, business cards and social graphics.",
-                        "list": "Print materials, social media items, marketing collateral, brand guidelines"
+                        "text": "Clean, on-brand designs that match your style.",
+                        "list": [
+                            "Social media posts, ads and branded visuals",
+                            "Thumbnails built to get clicked",
+                            "Book covers and interior pages"
+                        ]
                     },
                     {
-                        "name": "Book covers and pages",
-                        "text": "Covers and interiors for authors and publishers.",
-                        "list": "Cover design, interior layout, print and digital formats, typography"
+                        "name": "Video editing",
+                        "text": "Reels and short-form videos.",
+                        "list": [
+                            "Fast turnaround, with timing based on how complex the edit is",
+                            "Subtitles and captions, color grading, sound design"
+                        ]
                     }
                 ]
             },
             {
-                "title": "Technical",
+                "title": "Website creation",
                 "items": [
                     {
-                        "name": "Full stack web development",
-                        "text": "Websites built from start to finish. See the website sample.",
-                        "list": "Front end, back end, database, responsive and SEO friendly"
+                        "name": "Websites for businesses",
+                        "text": "I design and build complete websites for businesses, from the first layout to launch and ongoing care. Each site is made to load fast, look sharp on any device, and turn visitors into customers.",
+                        "list": [
+                            "Design and front end: responsive, mobile-first pages in Vue 3, TypeScript, React, Vite and Tailwind CSS, with light and dark themes, reusable components, and optimized images and video for fast loading on phones",
+                            "Back end and data: Laravel and Node.js (Express) back ends and REST APIs, Python (FastAPI) services, and MySQL and PostgreSQL (Supabase) databases",
+                            "Lead capture: inquiry forms that save every request and send instant email alerts through Resend",
+                            "Security and access: secure login with Laravel Sanctum, role-based access so each staff member sees only what they should, input validation, rate limiting and activity logs",
+                            "Business systems: online shops, point of sale, inventory, barcode and receipt printing, attendance, HR and accounting, all connected to one database",
+                            "SEO and visibility: server-side rendering and Google Search Console setup so your site gets found",
+                            "Smart features: document reading with OCR and question answering using RAG with Google Gemini",
+                            "Launch and support: deployment on Hostinger and Render with HTTPS, uptime monitoring, security updates and fixes after launch, with every role and feature tested before release"
+                        ]
                     },
                     {
                         "name": "Embedded systems and IoT",
                         "text": "Hardware projects, from the sensor to the finished system.",
-                        "list": "Embedded hardware, sensors and device integration, troubleshooting"
+                        "list": [
+                            "Embedded hardware",
+                            "Sensors and device integration",
+                            "Troubleshooting"
+                        ]
                     }
                 ]
             }

@@ -3,6 +3,8 @@ import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import content from './data/content.json'
 import media from './data/media.json'
 import Gallery from './components/Gallery.vue'
+import Story from './components/Story.vue'
+import Strip from './components/Strip.vue'
 import { url, file } from './media.js'
 
 const p = content.profile
@@ -92,6 +94,7 @@ const hasResume = computed(() => !!media.resume)
             <p class="meta mono">
               <span>{{ p.location }}</span>
               <a :href="'mailto:' + p.email">{{ p.email }}</a>
+              <a :href="p.whatsappUrl" target="_blank" rel="noopener">WhatsApp {{ p.whatsapp }}</a>
             </p>
           </div>
           <nav class="toc" aria-label="Contents">
@@ -133,31 +136,41 @@ const hasResume = computed(() => !!media.resume)
       </div>
     </section>
 
-    <section id="about" class="sec">
-      <div class="wrap">
-        <div class="sec-head"><h2>About</h2></div>
-        <div class="two">
-          <p class="mono" style="color: var(--muted)">{{ p.school }}</p>
-          <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
+    <div id="about">
+      <Story />
+      <section class="sec about">
+        <div class="wrap">
+          <div class="sec-head"><h2>About</h2></div>
+          <div class="two">
+            <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
+            <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
+          </div>
+          <dl class="facts-big">
+            <div v-for="f in content.about.facts" :key="f.l"><dt>{{ f.n }}</dt><dd>{{ f.l }}</dd></div>
+          </dl>
         </div>
+        <Strip />
+        <div class="wrap">
+          <h3 class="sub mono">Why work with me</h3>
+          <ul class="why"><li v-for="x in content.about.why" :key="x">{{ x }}</li></ul>
+          <p class="avail"><span class="mono">Availability</span>{{ content.about.availability }}</p>
 
-        <h3 class="sub mono">Skills</h3>
-        <dl class="rows"><div v-for="g in content.skills" :key="g.title" class="row"><dt>{{ g.title }}</dt><dd>{{ g.text }}</dd></div></dl>
-        <h3 class="sub mono">Tools</h3>
-        <dl class="rows"><div v-for="g in content.tools" :key="g.title" class="row"><dt>{{ g.title }}</dt><dd>{{ g.text }}</dd></div></dl>
-        <h3 class="sub mono">Experience</h3>
-        <div class="rows">
-          <div v-for="e in content.experience" :key="e.role" class="exp"><h4>{{ e.role }}</h4><ul><li v-for="x in e.points" :key="x">{{ x }}</li></ul></div>
-        </div>
-        <h3 class="sub mono">Industries</h3>
-        <div class="rows"><p class="row" style="display: block">{{ content.industries }}</p></div>
+          <h3 class="sub mono">Tools</h3>
+          <dl class="rows"><div v-for="g in content.tools" :key="g.title" class="row"><dt>{{ g.title }}</dt><dd>{{ g.text }}</dd></div></dl>
+          <h3 class="sub mono">Experience</h3>
+          <div class="rows">
+            <div v-for="e in content.experience" :key="e.role" class="exp"><h4>{{ e.role }}</h4><ul><li v-for="x in e.points" :key="x">{{ x }}</li></ul></div>
+          </div>
+          <h3 class="sub mono">Industries</h3>
+          <div class="rows"><p class="row" style="display: block">{{ content.industries }}</p></div>
 
-        <div class="afhim">
-          <div><h4>{{ content.webProject.title }}</h4><p>{{ content.webProject.text }}</p></div>
-          <a class="btn" :href="content.webProject.url" target="_blank" rel="noopener">Visit the site</a>
+          <div class="afhim">
+            <div><h4>{{ content.webProject.title }}</h4><p>{{ content.webProject.text }}</p></div>
+            <a class="btn" :href="content.webProject.url" target="_blank" rel="noopener">Visit the site</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section id="services" class="sec">
       <div class="wrap">
@@ -168,7 +181,10 @@ const hasResume = computed(() => !!media.resume)
           <dl class="rows">
             <div v-for="s in g.items" :key="s.name" class="row">
               <dt>{{ s.name }}</dt>
-              <dd>{{ s.text }}<small>{{ s.list }}</small></dd>
+              <dd>
+                {{ s.text }}
+                <ul class="bul"><li v-for="x in s.list" :key="x">{{ x }}</li></ul>
+              </dd>
             </div>
           </dl>
         </template>
@@ -184,6 +200,7 @@ const hasResume = computed(() => !!media.resume)
           <div class="facts">
             <p><span>Phone</span><a :href="'tel:' + p.phone">{{ p.phone }}</a></p>
             <p><span>Based in</span>{{ p.location }}</p>
+            <p><span>WhatsApp</span><a :href="p.whatsappUrl" target="_blank" rel="noopener">{{ p.whatsapp }}</a></p>
             <p v-for="l in p.links" :key="l.url"><span>Find me</span><a :href="l.url" target="_blank" rel="noopener">{{ l.label }}</a></p>
           </div>
         </div>
@@ -202,5 +219,5 @@ const hasResume = computed(() => !!media.resume)
     </section>
   </main>
 
-  <footer><div class="wrap mono"><span>{{ p.name }}</span><span>{{ new Date().getFullYear() }}</span></div></footer>
+  <footer><div class="wrap mono"><span>{{ p.name }}</span><span>Stock photos: Unsplash. Stock video: Pexels.</span><span>{{ new Date().getFullYear() }}</span></div></footer>
 </template>
