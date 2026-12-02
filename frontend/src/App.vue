@@ -5,7 +5,7 @@ import media from './data/media.json'
 import Gallery from './components/Gallery.vue'
 import Story from './components/Story.vue'
 import Strip from './components/Strip.vue'
-import { url, file } from './media.js'
+import { url, file, brand } from './media.js'
 
 const p = content.profile
 
@@ -14,7 +14,7 @@ const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0)
 const driveSections = media.sections.map((s) => ({ ...s, total: count(s) }))
 const nav = [...driveSections.map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
 const active = ref('')
-const theme = ref(document.documentElement.dataset.theme || 'light')
+const theme = ref(typeof document !== 'undefined' ? document.documentElement.dataset.theme || 'light' : 'light')
 
 function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
@@ -165,7 +165,11 @@ const hasResume = computed(() => !!media.resume)
           <div class="rows"><p class="row" style="display: block">{{ content.industries }}</p></div>
 
           <div class="afhim">
-            <div><h4>{{ content.webProject.title }}</h4><p>{{ content.webProject.text }}</p></div>
+            <div class="sample">
+              <img class="logo logo-light" :src="brand('darren-logo-light.webp')" width="640" height="205" alt="Darren Smith Painting PTY LTD logo" loading="lazy" decoding="async" />
+              <img class="logo logo-dark" :src="brand('darren-logo-dark.webp')" width="640" height="205" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              <p>{{ content.webProject.text }}</p>
+            </div>
             <a class="btn" :href="content.webProject.url" target="_blank" rel="noopener">Visit the site</a>
           </div>
         </div>

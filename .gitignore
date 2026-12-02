@@ -6,3 +6,4 @@ dist/
 backend/database/database.sqlite
 backend/storage/logs/*
 .DS_Store
+dist-ssr/

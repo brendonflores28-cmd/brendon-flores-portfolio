@@ -202,3 +202,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .facts-big { grid-template-columns: 1fr; }
   .avail { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* website sample card with theme-aware logo */
+.sample { display: grid; gap: 10px; }
+.sample .logo { width: min(320px, 100%); height: auto; }
+.sample .logo-dark { display: none; }
+:root[data-theme='dark'] .sample .logo-light { display: none; }
+:root[data-theme='dark'] .sample .logo-dark { display: block; }
