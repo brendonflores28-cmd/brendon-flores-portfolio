@@ -27,7 +27,7 @@ return [
     ],
 
     'skills' => [
-        ['title' => 'Social media and creative', 'text' => 'Social media management, content planning and scheduling, graphic design, logo and brand identity, video editing, thumbnails built to get clicked, book covers and interior pages.'],
+        ['title' => 'Social media and creative', 'text' => 'Social media management, content planning and scheduling, graphic design, video editing, thumbnails built to get clicked, book covers and interior pages.'],
         ['title' => 'Technical', 'text' => 'Full stack web development, embedded systems and IoT.'],
     ],
 
@@ -47,11 +47,10 @@ return [
                 'Wrote captions and kept each brand sounding like itself.',
             ],
         ],
-        ['role' => 'Logo designer', 'points' => ['Designed logos and brand assets for clients.']],
         [
             'role' => 'Full stack web developer',
             'points' => [
-                'Built websites from design to database, including the Afhim Wear online store.',
+                'Built websites from design to database.',
                 'Worked on the front end, the back end and the database (Firestore).',
             ],
         ],
@@ -67,9 +66,9 @@ return [
     'industries' => 'Marketing agencies, home services, healthcare, beauty, e-commerce, local businesses, publishing and books.',
 
     'webProject' => [
-        'title' => 'Afhim Wear',
-        'text' => 'Online clothing store. I did the design, front end, back end and database.',
-        'url' => 'https://afhim-wear.projectsmiledentalclinic.com/',
+        'title' => 'Darren Smith Painting',
+        'text' => 'Website sample: a painting business site.',
+        'url' => 'https://www.darrensmithpainting.com.au/',
     ],
 
     'services' => [
@@ -83,14 +82,13 @@ return [
                     ['name' => 'Thumbnail design', 'text' => 'Thumbnails made to get the click.', 'list' => 'YouTube thumbnails, social graphics, split layouts, bold type'],
                     ['name' => 'Video editing', 'text' => 'Ads, short-form and longer edits.', 'list' => 'Motion graphics, subtitles and captions, color grading, sound design'],
                     ['name' => 'Graphic design', 'text' => 'Posters, flyers, business cards and social graphics.', 'list' => 'Print materials, social media items, marketing collateral, brand guidelines'],
-                    ['name' => 'Logo design', 'text' => 'A logo that fits the brand.', 'list' => 'Custom logos, brand identity, a few concepts to choose from, vector files'],
                     ['name' => 'Book covers and pages', 'text' => 'Covers and interiors for authors and publishers.', 'list' => 'Cover design, interior layout, print and digital formats, typography'],
                 ],
             ],
             [
                 'title' => 'Technical',
                 'items' => [
-                    ['name' => 'Full stack web development', 'text' => 'Websites built from start to finish. See Afhim Wear.', 'list' => 'Front end, back end, database, responsive and SEO friendly'],
+                    ['name' => 'Full stack web development', 'text' => 'Websites built from start to finish. See the website sample.', 'list' => 'Front end, back end, database, responsive and SEO friendly'],
                     ['name' => 'Embedded systems and IoT', 'text' => 'Hardware projects, from the sensor to the finished system.', 'list' => 'Embedded hardware, sensors and device integration, troubleshooting'],
                 ],
             ],

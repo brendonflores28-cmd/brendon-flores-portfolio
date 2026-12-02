@@ -34,7 +34,7 @@
     "skills": [
         {
             "title": "Social media and creative",
-            "text": "Social media management, content planning and scheduling, graphic design, logo and brand identity, video editing, thumbnails built to get clicked, book covers and interior pages."
+            "text": "Social media management, content planning and scheduling, graphic design, video editing, thumbnails built to get clicked, book covers and interior pages."
         },
         {
             "title": "Technical",
@@ -66,15 +66,9 @@
             ]
         },
         {
-            "role": "Logo designer",
-            "points": [
-                "Designed logos and brand assets for clients."
-            ]
-        },
-        {
             "role": "Full stack web developer",
             "points": [
-                "Built websites from design to database, including the Afhim Wear online store.",
+                "Built websites from design to database.",
                 "Worked on the front end, the back end and the database (Firestore)."
             ]
         },
@@ -88,9 +82,9 @@
     ],
     "industries": "Marketing agencies, home services, healthcare, beauty, e-commerce, local businesses, publishing and books.",
     "webProject": {
-        "title": "Afhim Wear",
-        "text": "Online clothing store. I did the design, front end, back end and database.",
-        "url": "https://afhim-wear.projectsmiledentalclinic.com/"
+        "title": "Darren Smith Painting",
+        "text": "Website sample: a painting business site.",
+        "url": "https://www.darrensmithpainting.com.au/"
     },
     "services": {
         "intro": "Two kinds of work: helping a brand get seen online, and building the things behind it.",
@@ -124,11 +118,6 @@
                         "list": "Print materials, social media items, marketing collateral, brand guidelines"
                     },
                     {
-                        "name": "Logo design",
-                        "text": "A logo that fits the brand.",
-                        "list": "Custom logos, brand identity, a few concepts to choose from, vector files"
-                    },
-                    {
                         "name": "Book covers and pages",
                         "text": "Covers and interiors for authors and publishers.",
                         "list": "Cover design, interior layout, print and digital formats, typography"
@@ -140,7 +129,7 @@
                 "items": [
                     {
                         "name": "Full stack web development",
-                        "text": "Websites built from start to finish. See Afhim Wear.",
+                        "text": "Websites built from start to finish. See the website sample.",
                         "list": "Front end, back end, database, responsive and SEO friendly"
                     },
                     {
