@@ -1,24 +1,21 @@
 {
     "profile": {
         "name": "Brendon Flores",
-        "fullName": "Brendon M. Flores",
-        "title": "Social Media Manager",
-        "badge": "IT Student",
-        "location": "Oriental Mindoro, Philippines",
-        "contactLocation": "Bongabong, Oriental Mindoro",
+        "location": "Bongabong, Oriental Mindoro, Philippines",
+        "school": "IT student, Mindoro State University",
         "email": "brendonflores28@gmail.com",
         "phone": "09275528001",
         "roles": [
-            "Social Media Manager",
-            "Graphic Designer",
-            "Video Editor",
-            "Full Stack Developer",
-            "IoT Developer"
+            "Social media manager",
+            "Graphic designer",
+            "Video editor",
+            "Full stack developer",
+            "IoT developer"
         ],
-        "intro": "I help brands grow their online presence through social media management, content creation, and design. On the creative side, I manage social accounts, design logos and high-CTA thumbnails, edit video, and build book covers. On the technical side, I build full stack websites and work on Embedded Systems & IoT projects.",
+        "intro": "I handle social media, design and video for small brands. I also build websites and IoT projects, but that's a separate line of work.",
         "links": [
             {
-                "label": "Online Jobs",
+                "label": "OnlineJobs.ph",
                 "url": "https://www.onlinejobs.ph/jobseekers/info/4588541"
             },
             {
@@ -28,23 +25,113 @@
         ]
     },
     "about": {
-        "heading": "Social Media Manager & Content Creator",
         "paragraphs": [
-            "I'm a Social Media Manager and Content Creator. I manage brand accounts, plan content calendars, design logos, graphics, and high-CTA thumbnails, edit video, and design book covers.",
-            "Separately, I'm also a Full Stack Web Developer and Embedded Systems & IoT Developer. I'm an IT student at Mindoro State University, and outside of content and design work, I build full stack websites and work on embedded systems and IoT hardware projects.",
-            "I keep these two sides of my work distinct: one is about growing a brand's online presence, the other is about building the systems behind it."
-        ],
-        "tracks": [
+            "I manage brand accounts. That means planning the content calendar, making the posts (graphics, thumbnails, short videos, now and then a book cover), writing the captions and keeping the voice the same from post to post.",
+            "On the technical side I build websites and work on embedded and IoT hardware. I'm studying IT at Mindoro State University, and most of my builds start as school or client projects.",
+            "I keep the two apart on purpose. One job is getting a brand seen. The other is building what runs behind it."
+        ]
+    },
+    "skills": [
+        {
+            "title": "Social media and creative",
+            "text": "Social media management, content planning and scheduling, graphic design, logo and brand identity, video editing, thumbnails built to get clicked, book covers and interior pages."
+        },
+        {
+            "title": "Technical",
+            "text": "Full stack web development, embedded systems and IoT."
+        }
+    ],
+    "tools": [
+        {
+            "title": "Creative and social",
+            "text": "CapCut, Canva, Metricool, Meta Business Suite, MeisterTask, Listadum, Monday.com"
+        },
+        {
+            "title": "Technical",
+            "text": "VS Code, phpMyAdmin, Firestore, Arduino IDE, Windsurf, Laragon, Cisco Packet Tracer, Postman"
+        },
+        {
+            "title": "AI",
+            "text": "Claude, ChatGPT, Gemini, Qwen Studio, HeyGen, Perplexity, Grok, Flow, ElevenLabs, Pepit"
+        }
+    ],
+    "experience": [
+        {
+            "role": "Social media manager and content creator",
+            "points": [
+                "Ran content calendars and scheduled posts across several platforms with Metricool and Meta Business Suite.",
+                "Made graphics, thumbnails and short videos for client brands.",
+                "Designed book covers and interior pages.",
+                "Wrote captions and kept each brand sounding like itself."
+            ]
+        },
+        {
+            "role": "Logo designer",
+            "points": [
+                "Designed logos and brand assets for clients."
+            ]
+        },
+        {
+            "role": "Full stack web developer",
+            "points": [
+                "Built websites from design to database, including the Afhim Wear online store.",
+                "Worked on the front end, the back end and the database (Firestore)."
+            ]
+        },
+        {
+            "role": "Embedded systems and IoT developer",
+            "points": [
+                "Built and tested embedded and IoT hardware projects.",
+                "Worked with sensors, connecting devices, and networking basics."
+            ]
+        }
+    ],
+    "industries": "Marketing agencies, home services, healthcare, beauty, e-commerce, local businesses, publishing and books.",
+    "webProject": {
+        "title": "Afhim Wear",
+        "text": "Online clothing store. I did the design, front end, back end and database.",
+        "url": "https://afhim-wear.projectsmiledentalclinic.com/"
+    },
+    "services": {
+        "intro": "Two kinds of work: helping a brand get seen online, and building the things behind it.",
+        "groups": [
             {
-                "title": "Creative & Social Media",
+                "title": "Social media and creative",
                 "items": [
                     {
-                        "name": "Social Media Management",
-                        "text": "Content calendars, scheduling & posting, captions, community management, analytics"
+                        "name": "Social media management",
+                        "text": "I run the account from calendar to comments.",
+                        "list": "Content calendars, scheduling and posting, captions, community management, analytics"
                     },
                     {
-                        "name": "Graphic Design & Logos",
-                        "text": "Logos, brand identity, posters, social graphics, high-CTA thumbnails, book covers & pages, video editing"
+                        "name": "Content creation",
+                        "text": "Posts made for the feed.",
+                        "list": "Carousels, Reels, Stories, a consistent visual style"
+                    },
+                    {
+                        "name": "Thumbnail design",
+                        "text": "Thumbnails made to get the click.",
+                        "list": "YouTube thumbnails, social graphics, split layouts, bold type"
+                    },
+                    {
+                        "name": "Video editing",
+                        "text": "Ads, short-form and longer edits.",
+                        "list": "Motion graphics, subtitles and captions, color grading, sound design"
+                    },
+                    {
+                        "name": "Graphic design",
+                        "text": "Posters, flyers, business cards and social graphics.",
+                        "list": "Print materials, social media items, marketing collateral, brand guidelines"
+                    },
+                    {
+                        "name": "Logo design",
+                        "text": "A logo that fits the brand.",
+                        "list": "Custom logos, brand identity, a few concepts to choose from, vector files"
+                    },
+                    {
+                        "name": "Book covers and pages",
+                        "text": "Covers and interiors for authors and publishers.",
+                        "list": "Cover design, interior layout, print and digital formats, typography"
                     }
                 ]
             },
@@ -52,246 +139,23 @@
                 "title": "Technical",
                 "items": [
                     {
-                        "name": "Full Stack Web Development",
-                        "text": "Custom websites, front end, back end, database"
+                        "name": "Full stack web development",
+                        "text": "Websites built from start to finish. See Afhim Wear.",
+                        "list": "Front end, back end, database, responsive and SEO friendly"
                     },
                     {
-                        "name": "Embedded Systems & IoT",
-                        "text": "Embedded systems and IoT hardware projects, sensors, device integration"
-                    }
-                ]
-            }
-        ]
-    },
-    "skills": [
-        {
-            "title": "Social Media & Creative",
-            "items": [
-                "Social Media Management",
-                "Content Strategy & Scheduling",
-                "Graphic Design",
-                "Logo & Brand Identity Design",
-                "Video Editing",
-                "High-CTA Thumbnail Design",
-                "Book Cover & Page Design"
-            ]
-        },
-        {
-            "title": "Technical",
-            "items": [
-                "Full Stack Web Development",
-                "Embedded Systems & IoT"
-            ]
-        }
-    ],
-    "tools": [
-        {
-            "title": "Social Media & Creative",
-            "items": [
-                "CapCut",
-                "Canva",
-                "Metricool",
-                "Meta Business Suite",
-                "MeisterTask",
-                "Listadum",
-                "Monday.com"
-            ]
-        },
-        {
-            "title": "Technical",
-            "items": [
-                "VS Code",
-                "phpMyAdmin",
-                "Firestore",
-                "Arduino IDE",
-                "Windsurf",
-                "Laragon",
-                "Cisco Packet Tracer",
-                "Postman"
-            ]
-        },
-        {
-            "title": "AI Tools",
-            "items": [
-                "Claude",
-                "ChatGPT",
-                "Gemini",
-                "Qwen Studio",
-                "HeyGen",
-                "Perplexity",
-                "Grok",
-                "Flow",
-                "ElevenLabs",
-                "Pepit"
-            ]
-        }
-    ],
-    "experience": [
-        {
-            "title": "Social Media & Creative",
-            "roles": [
-                {
-                    "role": "Social Media Manager & Content Creator",
-                    "points": [
-                        "Managed content calendars and scheduled/published posts across multiple platforms using Metricool and Meta Business Suite",
-                        "Designed graphics, thumbnails, and short-form video for client brands",
-                        "Created book cover and interior page designs",
-                        "Wrote captions and maintained brand voice consistency"
-                    ]
-                },
-                {
-                    "role": "Logo Designer",
-                    "points": [
-                        "Designed logos and brand identity assets for clients"
-                    ]
-                }
-            ]
-        },
-        {
-            "title": "Technical",
-            "roles": [
-                {
-                    "role": "Full Stack Web Developer",
-                    "points": [
-                        "Built full stack websites end-to-end, including the Afhim Wear e-commerce site",
-                        "Worked across front end, back end, and database (Firestore)"
-                    ]
-                },
-                {
-                    "role": "Embedded Systems & IoT Developer",
-                    "points": [
-                        "Built and tested embedded systems and IoT hardware projects",
-                        "Worked with sensors, device integration, and networking fundamentals"
-                    ]
-                }
-            ]
-        }
-    ],
-    "industries": [
-        "Marketing Agencies",
-        "Home Services",
-        "Healthcare",
-        "Beauty",
-        "E-commerce",
-        "Local Businesses",
-        "Publishing/Books"
-    ],
-    "webProject": {
-        "badge": "Featured Project",
-        "title": "Afhim Wear: E-commerce Website",
-        "role": "Role: Full Stack Developer (design, front end, back end, database)",
-        "url": "https://afhim-wear.projectsmiledentalclinic.com/"
-    },
-    "services": {
-        "intro": "From social media management to full stack development, I offer two distinct tracks of service tailored to help your brand grow online and build the systems behind it.",
-        "groups": [
-            {
-                "title": "Social Media & Creative Services",
-                "items": [
-                    {
-                        "name": "Social Media Management",
-                        "text": "Growing and managing brand accounts from calendar to community.",
-                        "list": [
-                            "Content Calendars",
-                            "Scheduling & Posting",
-                            "Captions",
-                            "Community Management & Analytics"
-                        ]
-                    },
-                    {
-                        "name": "Logo Design",
-                        "text": "Creating unique memorable logos that capture your brand's essence.",
-                        "list": [
-                            "Custom Logo Creation",
-                            "Brand Identity",
-                            "Multiple Concepts",
-                            "Vector Files"
-                        ]
-                    },
-                    {
-                        "name": "High-CTA Thumbnail Design",
-                        "text": "Eye-catching thumbnails that boost click-through rates.",
-                        "list": [
-                            "YouTube Thumbnails",
-                            "Social Media Graphics",
-                            "Split Composition",
-                            "Bold Typography"
-                        ]
-                    },
-                    {
-                        "name": "Video Editing",
-                        "text": "Professional video editing for ads, documentaries, and more.",
-                        "list": [
-                            "Motion Graphics",
-                            "Subtitles & Captions",
-                            "Color Grading",
-                            "Sound Design"
-                        ]
-                    },
-                    {
-                        "name": "Graphic Design",
-                        "text": "Posters, flyers, business cards, and social media graphics.",
-                        "list": [
-                            "Print Materials",
-                            "Social Media Items",
-                            "Marketing Collateral",
-                            "Brand Guidelines"
-                        ]
-                    },
-                    {
-                        "name": "Book Cover & Page Design",
-                        "text": "Cover and interior page design for authors and publishers.",
-                        "list": [
-                            "Cover Design",
-                            "Interior Page Layout",
-                            "Print & Digital Formats",
-                            "Typography"
-                        ]
-                    },
-                    {
-                        "name": "Social Media Content Creation",
-                        "text": "Content built for the feed: carousels, Reels, and Stories.",
-                        "list": [
-                            "Carousels",
-                            "Reels",
-                            "Stories",
-                            "On-Brand Visual Style"
-                        ]
-                    }
-                ]
-            },
-            {
-                "title": "Technical Services",
-                "items": [
-                    {
-                        "name": "Full Stack Web Development",
-                        "text": "Custom websites built end-to-end. See the Afhim Wear project.",
-                        "list": [
-                            "Front End",
-                            "Back End",
-                            "Database",
-                            "Responsive & SEO Friendly"
-                        ]
-                    },
-                    {
-                        "name": "Embedded Systems & IoT",
-                        "text": "Embedded hardware projects, from sensor to system.",
-                        "list": [
-                            "Embedded Hardware",
-                            "Sensor & Device Integration",
-                            "Troubleshooting"
-                        ]
+                        "name": "Embedded systems and IoT",
+                        "text": "Hardware projects, from the sensor to the finished system.",
+                        "list": "Embedded hardware, sensors and device integration, troubleshooting"
                     }
                 ]
             }
         ]
     },
     "contact": {
-        "heading": "Let's create something amazing",
-        "text": "Have a project in mind? I'd love to hear from you. Let's discuss how I can help bring your vision to life with creative design solutions."
+        "text": "Got a project? Send me a message. Tell me what you need and when, and I'll get back to you."
     },
     "resume": {
-        "text": "A full overview of my skills, experience, and education.",
-        "file": "files/Brendon-Flores-Resume.pdf"
+        "text": "Skills, experience and education on one page."
     }
 }
