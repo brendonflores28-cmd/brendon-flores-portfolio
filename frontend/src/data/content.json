@@ -13,7 +13,7 @@
             "Website creator",
             "IoT developer"
         ],
-        "intro": "Freelance social media manager, graphic designer, video editor and website creator. I help brands show up online with content that looks good and gets noticed.",
+        "intro": "I help brands show up online with content that looks good and gets noticed, and with websites that turn visitors into customers.",
         "links": [
             {
                 "label": "OnlineJobs.ph",
@@ -39,19 +39,19 @@
         {
             "key": "edit",
             "title": "Video editing",
-            "text": "Reels and short-form videos, turned around fast."
+            "text": "Reels and short-form videos."
         },
         {
             "key": "web",
             "title": "Websites",
-            "text": "Sites that load fast, look sharp on any device and turn visitors into customers."
+            "text": "Fast, clean sites that work on any device."
         }
     ],
     "about": {
         "label": "I'm in IT",
         "paragraphs": [
-            "Hi, I'm Brendon Flores, a freelance social media manager, graphic designer, video editor and website creator. I help brands show up online with content that looks good and gets noticed, and with websites that turn visitors into customers.",
-            "I have 3 years of experience managing social media and creating content for clients around the world. I'm based in the Philippines and I work remotely. You can hand me a brand and I'll keep it active, consistent and organized, with no constant check-ins needed."
+            "Hi, I'm Brendon. I work as a freelancer from the Philippines, handling social media, design, video and websites for brands around the world.",
+            "Hand me a brand and I'll keep it active, consistent and organized, with no constant check-ins needed."
         ],
         "facts": [
             {
@@ -60,7 +60,7 @@
             },
             {
                 "n": "100%",
-                "l": "Remote, ready to start right away"
+                "l": "Remote, worldwide"
             }
         ],
         "why": [
@@ -69,7 +69,7 @@
             "Comfortable with time tracking tools like Hubstaff",
             "Backed by a main and a backup internet connection"
         ],
-        "availability": "Weekdays 6 PM to 12 AM PHT, and full-time on weekends. I can start right away."
+        "availability": "Weekdays 6 PM to 12 AM PHT, full-time on weekends. Ready to start right away."
     },
     "tools": [
         {
@@ -147,10 +147,10 @@
                     },
                     {
                         "name": "Video editing",
-                        "text": "Reels and short-form videos.",
+                        "text": "Reels and short-form videos for your brand.",
                         "list": [
-                            "Fast turnaround, with timing based on how complex the edit is",
-                            "Subtitles and captions, color grading, sound design"
+                            "Turnaround based on how complex the edit is",
+                            "Subtitles, color grading and sound design"
                         ]
                     }
                 ]
@@ -160,16 +160,16 @@
                 "items": [
                     {
                         "name": "Websites for businesses",
-                        "text": "I design and build complete websites for businesses, from the first layout to launch and ongoing care. Each site is made to load fast, look sharp on any device, and turn visitors into customers.",
+                        "text": "Complete websites for businesses, from the first layout to launch and ongoing care.",
                         "list": [
-                            "Design and front end: responsive, mobile-first pages in Vue 3, TypeScript, React, Vite and Tailwind CSS, with light and dark themes, reusable components, and optimized images and video for fast loading on phones",
-                            "Back end and data: Laravel and Node.js (Express) back ends and REST APIs, Python (FastAPI) services, and MySQL and PostgreSQL (Supabase) databases",
-                            "Lead capture: inquiry forms that save every request and send instant email alerts through Resend",
-                            "Security and access: secure login with Laravel Sanctum, role-based access so each staff member sees only what they should, input validation, rate limiting and activity logs",
-                            "Business systems: online shops, point of sale, inventory, barcode and receipt printing, attendance, HR and accounting, all connected to one database",
-                            "SEO and visibility: server-side rendering and Google Search Console setup so your site gets found",
-                            "Smart features: document reading with OCR and question answering using RAG with Google Gemini",
-                            "Launch and support: deployment on Hostinger and Render with HTTPS, uptime monitoring, security updates and fixes after launch, with every role and feature tested before release"
+                            "Front end: responsive, mobile-first pages in Vue 3, React, TypeScript, Vite and Tailwind CSS, with light and dark themes and fast-loading images and video",
+                            "Back end: Laravel and Node.js APIs, Python (FastAPI) services, MySQL and PostgreSQL databases",
+                            "Lead capture: inquiry forms that save every request and email you instantly through Resend",
+                            "Security: secure login with Laravel Sanctum, role-based access, validation, rate limiting and activity logs",
+                            "Business systems: online shops, point of sale, inventory, barcodes and receipts, attendance, HR and accounting",
+                            "SEO: server-side rendering and Google Search Console setup so your site gets found",
+                            "Smart features: OCR document reading and question answering with Google Gemini",
+                            "Launch and support: deployment on Hostinger or Render with HTTPS, uptime monitoring and fixes after launch"
                         ]
                     },
                     {

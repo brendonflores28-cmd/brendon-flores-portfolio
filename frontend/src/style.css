@@ -213,3 +213,21 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .sample .logo-dark { display: none; }
 :root[data-theme='dark'] .sample .logo-light { display: none; }
 :root[data-theme='dark'] .sample .logo-dark { display: block; }
+
+/* breathing room */
+.bul { gap: 10px; line-height: 1.5; margin-top: 14px; }
+.row dd, .exp li { line-height: 1.55; }
+.exp li { margin-bottom: 8px; }
+.row, .exp { padding: 22px 0; }
+.prose { line-height: 1.6; }
+.hero .roles { line-height: 1.9; }
+@media (max-width: 860px) {
+  .why { grid-template-columns: 1fr; }
+  .avail { grid-template-columns: 1fr; gap: 4px; }
+  .sub { margin-top: 40px; }
+}
+@media (max-width: 560px) {
+  .prose { font-size: 1.08rem; gap: 14px; }
+  .row, .exp { padding: 20px 0; gap: 8px; }
+  .bul { font-size: 0.97rem; }
+}
