@@ -462,3 +462,8 @@ a:hover { color: var(--accent); }
 a.crow:hover .ci { background: color-mix(in srgb, var(--bg) 20%, transparent); color: inherit; }
 a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 @media (max-width: 560px) { .crow { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; } .crow .ci { width: 42px; height: 42px; } .crow .ct b { font-size: 0.95rem; } .crow span.ct, .crow span.ci { grid-column: auto; } .crow.plain .ct b { grid-column: auto; } }
+
+/* contact rows: long text wraps instead of overlapping the action */
+.crow .ct b { overflow-wrap: anywhere; }
+.crow em { white-space: nowrap; }
+@media (max-width: 560px) { .crow .ct b { font-size: 0.9rem; } .crow em { padding: 5px 9px; } }

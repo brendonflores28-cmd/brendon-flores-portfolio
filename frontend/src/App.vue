@@ -3,7 +3,6 @@ import { ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } 
 import content from './data/content.json'
 import media from './data/media.json'
 import Gallery from './components/Gallery.vue'
-import Story from './components/Story.vue'
 import { url, file, brand, stock } from './media.js'
 
 const p = content.profile
@@ -246,7 +245,6 @@ const hasResume = computed(() => !!media.resume)
     </section>
 
     <div id="about">
-      <Story />
       <section class="sec about">
         <div class="wrap">
           <div class="sec-head"><div><h2>About</h2></div></div>
@@ -310,6 +308,10 @@ const hasResume = computed(() => !!media.resume)
             <p class="crow plain">
               <span class="ci loc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg></span>
               <span class="ct"><small>Based in</small><b>{{ p.location }}</b></span>
+            </p>
+            <p class="crow plain">
+              <span class="ci ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+              <span class="ct"><small>Availability</small><b>{{ content.about.availability }}</b></span>
             </p>
             <a v-for="l in p.links" :key="l.url" class="crow" :href="l.url" target="_blank" rel="noopener">
               <span class="ci ln"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" /></svg></span>
