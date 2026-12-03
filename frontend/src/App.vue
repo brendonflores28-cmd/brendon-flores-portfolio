@@ -223,5 +223,5 @@ const hasResume = computed(() => !!media.resume)
     </section>
   </main>
 
-  <footer><div class="wrap mono"><span>{{ p.name }}</span><span>Stock photos: Unsplash. Stock video: Pexels.</span><span>{{ new Date().getFullYear() }}</span></div></footer>
+  <footer><div class="wrap mono"><span>&copy; {{ new Date().getFullYear() }} {{ p.name }}. All rights reserved.</span></div></footer>
 </template>

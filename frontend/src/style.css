@@ -146,7 +146,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .tile { margin-bottom: 6px; }
   .form .row2 { grid-template-columns: 1fr; }
   .facts p { grid-template-columns: 1fr; gap: 0; }
-  .bar nav { gap: 16px; }
+  :root { --nav-h: 88px; }
+  .bar .wrap { flex-wrap: wrap; align-content: center; gap: 6px 12px; }
+  .bar .name { order: 1; margin-right: auto; }
+  .bar button { order: 2; }
+  .bar nav { order: 3; flex: 0 0 100%; gap: 18px; padding-bottom: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
