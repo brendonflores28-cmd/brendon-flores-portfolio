@@ -11,7 +11,8 @@ const p = content.profile
 
 // Sections follow the order of the Google Drive folder, then the written sections.
 const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0)
-const driveSections = media.sections.map((s) => ({ ...s, total: count(s) }))
+const nice = (t) => (t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s/])([a-z])/g, (m, p, c) => p + c.toUpperCase()) : t)
+const driveSections = media.sections.map((s) => ({ ...s, name: nice(s.name), groups: s.groups.map((g) => ({ ...g, label: nice(g.label) })), total: count(s) }))
 const nav = [...driveSections.map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
 const active = ref('')
 const theme = ref(typeof document !== 'undefined' ? document.documentElement.dataset.theme || 'light' : 'light')
@@ -64,6 +65,13 @@ const firstImg = (s) => {
   const it = s.groups[0]?.items[0]
   return it ? url(it.kind === 'video' ? it.poster : it.grid) : ''
 }
+const sec = (id) => driveSections.find((s) => s.id === id)
+const thumb = (it) => (it ? url(it.kind === 'video' ? it.poster : it.grid) : '')
+const featured = [
+  { id: 'graphic-designs', title: 'Graphic Designs', icon: 'palette', img: thumb(sec('graphic-designs')?.groups[0]?.items[1]) },
+  { id: 'ads', title: 'Ads & Campaigns', icon: 'layers', img: thumb(sec('ads')?.groups[0]?.items[0]) },
+  { id: 'video-samples', title: 'Video Samples', icon: 'video', img: thumb(sec('video-samples')?.groups[0]?.items[0]) },
+]
 const previewFor = {}
 driveSections.forEach((s) => {
   previewFor[s.id] = s.resume
@@ -149,7 +157,7 @@ const hasResume = computed(() => !!media.resume)
         <a v-for="[id, label] in nav" :key="id" :href="'#' + id" :class="{ on: active === id }">{{ label }}</a>
       </nav>
       <div class="ctrl">
-        <button :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggleTheme">{{ theme === 'dark' ? 'Light' : 'Dark' }}</button>
+        <button class="theme" role="switch" :aria-checked="theme === 'dark'" aria-label="Dark mode" @click="toggleTheme"><span class="knob"></span><svg v-if="theme !== 'dark'" class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg><svg v-else class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5" /></svg></button>
         <button class="burger" :aria-expanded="menu" aria-controls="mnav" :aria-label="menu ? 'Close menu' : 'Open menu'" @click="menu = !menu">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path v-if="!menu" d="M4 7h16M4 12h16M4 17h16" /><path v-else d="M6 6l12 12M18 6L6 18" />
@@ -166,28 +174,36 @@ const hasResume = computed(() => !!media.resume)
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <div class="status mono"><span><i class="dot"></i>Available for select brands and projects</span><span>Portfolio {{ new Date().getFullYear() }}</span></div>
-        <div class="hero-top">
+      <div class="wrap hero-grid">
+        <div class="hero-head">
+          <p class="status mono"><i class="dot"></i>Available for select brands and projects</p>
           <h1>Brendon<br />Flores</h1>
+        </div>
+        <div class="hero-art">
           <figure class="portrait portrait-hero"><img :src="brand('brendon-flores-hero.webp')" alt="Portrait of Brendon Flores in a navy suit and black tie" width="720" height="900" fetchpriority="high" decoding="async" /></figure>
         </div>
-        <div class="hero-cols">
-          <div>
-            <p class="intro">{{ p.intro }}</p>
-            <p class="roles mono"><span v-for="r in p.roles" :key="r">{{ r }}</span></p>
+        <div class="hero-rest">
+          <p class="roles"><span v-for="r in p.roles.slice(0, 3)" :key="r">{{ r }}</span></p>
+          <p class="intro">{{ p.intro }}</p>
+          <div class="btns">
+            <a class="btn solid" href="#graphic-designs">See my work <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a class="btn" href="#contact">Contact me <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a>
           </div>
-          <div>
-            <p class="idx-head mono"><span>Index / Directory</span><span>Work and info</span></p>
-            <nav class="toc" aria-label="Contents" @mouseleave="hover.on = false">
-              <a v-for="(s, i) in driveSections" :key="s.id" :href="'#' + s.id" @mouseenter="showPrev($event, s.id)" @mousemove="movePrev">
-                <small>{{ pad(i) }}</small><span>{{ s.name }}</span><em>{{ s.resume ? 'PDF' : s.total }}</em>
-              </a>
-              <a href="#about" @mouseenter="showPrev($event, 'about')" @mousemove="movePrev"><small>{{ pad(driveSections.length) }}</small><span>About</span><em></em></a>
-              <a href="#services" @mouseenter="showPrev($event, 'services')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 1) }}</small><span>Services</span><em></em></a>
-              <a href="#contact" @mouseenter="showPrev($event, 'contact')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 2) }}</small><span>Contact</span><em class="acc">Inquire</em></a>
-            </nav>
-          </div>
+        </div>
+      </div>
+      <div class="wrap feat">
+        <div class="feat-head"><h2 class="mono">Featured work</h2><span class="rule"></span><a class="mono" href="#graphic-designs">View all work &rarr;</a></div>
+        <div class="feat-grid">
+          <a v-for="f in featured" :key="f.id" class="fcard" :href="'#' + f.id">
+            <img :src="f.img" alt="" width="540" height="675" loading="lazy" decoding="async" />
+            <span class="fl">
+              <svg v-if="f.icon === 'palette'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.4-.8-.4-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10" cy="7.5" r="1" /><circle cx="14.5" cy="7.5" r="1" /></svg>
+              <svg v-else-if="f.icon === 'layers'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
+              <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3z" /></svg>
+              <b>{{ f.title }}</b>
+              <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
