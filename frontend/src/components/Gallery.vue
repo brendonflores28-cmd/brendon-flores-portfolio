@@ -40,17 +40,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="masonry">
-    <button
-      v-for="(it, i) in items"
-      :key="it.id"
-      class="tile"
-      :style="{ aspectRatio: it.w + ' / ' + it.h }"
-      :aria-label="(it.kind === 'video' ? 'Play ' : 'View ') + it.title"
-      @click="show(i)"
-    >
-      <img :src="url(it.kind === 'video' ? it.poster : it.grid)" :alt="it.title" :width="it.w" :height="it.h" loading="lazy" decoding="async" />
-      <span v-if="it.kind === 'video'" class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
-      <span v-if="it.kind === 'video'" class="tag">{{ it.title }}</span>
+    <button v-for="(it, i) in items" :key="it.id" class="tile" :aria-label="(it.kind === 'video' ? 'Play ' : 'View ') + it.title" @click="show(i)">
+      <span class="ph" :style="{ aspectRatio: it.w + ' / ' + it.h }">
+        <img :src="url(it.kind === 'video' ? it.poster : it.grid)" :alt="it.title" :width="it.w" :height="it.h" loading="lazy" decoding="async" />
+        <span v-if="it.kind === 'video'" class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
+      </span>
+      <span class="cap mono"><span class="cn">{{ it.kind === 'video' ? it.title : 'Image' }}</span><span>{{ it.kind === 'video' ? 'Watch' : 'Inspect' }} &rarr;</span></span>
     </button>
   </div>
 

@@ -90,45 +90,13 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
 })
 
-const form = reactive({ name: '', email: '', subject: '', message: '', website: '' })
-const sending = ref(false)
-const status = ref(null)
-const api = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-
-async function send() {
-  status.value = null
-  sending.value = true
-  try {
-    if (!api) throw new Error('no-api')
-    const ctl = new AbortController()
-    const t = setTimeout(() => ctl.abort(), 12000)
-    const r = await fetch(api + '/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(form),
-      signal: ctl.signal,
-    })
-    clearTimeout(t)
-    if (r.status === 422) {
-      const j = await r.json()
-      throw Object.assign(new Error('invalid'), { detail: Object.values(j.errors || {}).flat()[0] })
-    }
-    if (!r.ok) throw new Error('server')
-    status.value = { ok: true, text: 'Sent. I will reply as soon as I can.' }
-    Object.assign(form, { name: '', email: '', subject: '', message: '', website: '' })
-  } catch (e) {
-    if (e.message === 'invalid') {
-      status.value = { ok: false, text: e.detail || 'Please check the form.' }
-    } else {
-      // API asleep or unreachable: hand the message to the visitor's email app so nothing is lost.
-      const body = encodeURIComponent(form.message + '\n\n' + form.name + ' (' + form.email + ')')
-      window.location.href = 'mailto:' + p.email + '?subject=' + encodeURIComponent(form.subject) + '&body=' + body
-      status.value = { ok: true, text: 'Your email app should open with the message ready to send.' }
-    }
-  } finally {
-    sending.value = false
-  }
-}
+const form = reactive({ name: '', email: '', subject: '', message: '' })
+const who = () => (form.name ? 'Hi Brendon, this is ' + form.name + '.' : 'Hi Brendon,')
+const ask = () => form.message || 'I saw your portfolio and I would like to talk about a project.'
+const waText = computed(() => who() + ' ' + ask() + (form.email ? ' You can reach me at ' + form.email + '.' : ''))
+const mailBody = computed(() => who() + '\n\n' + ask() + '\n\nThank you.' + (form.name ? '\n' + form.name : '') + (form.email ? '\n' + form.email : ''))
+const waLink = computed(() => p.whatsappUrl + '?text=' + encodeURIComponent(waText.value))
+const gmailLink = computed(() => 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(p.email) + '&su=' + encodeURIComponent(form.subject || 'Project inquiry') + '&body=' + encodeURIComponent(mailBody.value))
 const pad = (n) => String(n + 1).padStart(2, '0')
 const hasResume = computed(() => !!media.resume)
 </script>
@@ -165,11 +133,6 @@ const hasResume = computed(() => !!media.resume)
           <div>
             <p class="intro">{{ p.intro }}</p>
             <p class="roles mono"><span v-for="r in p.roles" :key="r">{{ r }}</span></p>
-            <p class="meta mono">
-              <span>{{ p.location }}</span>
-              <span class="copyrow"><a :href="'mailto:' + p.email">{{ p.email }}</a><button type="button" class="chip" @click="copy(p.email, 'Email copied')">Copy</button></span>
-              <span class="copyrow"><a :href="p.whatsappUrl" target="_blank" rel="noopener">WhatsApp {{ p.whatsapp }}</a><button type="button" class="chip" @click="copy(p.whatsapp, 'WhatsApp number copied')">Copy no.</button></span>
-            </p>
           </div>
           <div>
             <p class="idx-head mono"><span>Index / Directory</span><span>Work and info</span></p>
@@ -190,7 +153,6 @@ const hasResume = computed(() => !!media.resume)
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow mono">{{ pad(driveSections.indexOf(s)) }} / {{ eyebrow[s.id] || s.name }}</span>
             <h2>{{ s.name }}</h2>
           </div>
           <span v-if="!s.resume" class="count mono">{{ s.total }} files</span>
@@ -225,7 +187,7 @@ const hasResume = computed(() => !!media.resume)
       <Story />
       <section class="sec about">
         <div class="wrap">
-          <div class="sec-head"><div><span class="eyebrow mono">{{ pad(driveSections.length) }} / Profile</span><h2>About</h2></div></div>
+          <div class="sec-head"><div><h2>About</h2></div></div>
           <div class="two">
             <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
             <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
@@ -263,7 +225,7 @@ const hasResume = computed(() => !!media.resume)
 
     <section id="services" class="sec">
       <div class="wrap">
-        <div class="sec-head"><div><span class="eyebrow mono">{{ pad(driveSections.length + 1) }} / How I work</span><h2>Services</h2></div></div>
+        <div class="sec-head"><div><h2>Services</h2></div></div>
         <p class="prose" style="margin-bottom: 8px">{{ content.services.intro }}</p>
         <template v-for="g in content.services.groups" :key="g.title">
           <h3 class="sub mono">{{ g.title }}</h3>
@@ -282,26 +244,28 @@ const hasResume = computed(() => !!media.resume)
     <section id="contact" class="sec">
       <div class="wrap two">
         <div>
-          <div class="sec-head"><div><span class="eyebrow mono">{{ pad(driveSections.length + 2) }} / Get in touch</span><h2>Contact</h2></div></div>
+          <div class="sec-head"><div><h2>Contact</h2></div></div>
           <p class="prose">{{ content.contact.text }}</p>
-          <a class="mail" :href="'mailto:' + p.email">{{ p.email }}</a>
-          <div class="facts">
-            <p><span>Phone</span><a :href="'tel:' + p.phone">{{ p.phone }}</a></p>
-            <p><span>Based in</span>{{ p.location }}</p>
-            <p><span>WhatsApp</span><a :href="p.whatsappUrl" target="_blank" rel="noopener">{{ p.whatsapp }}</a></p>
-            <p v-for="l in p.links" :key="l.url"><span>Find me</span><a :href="l.url" target="_blank" rel="noopener">{{ l.label }}</a></p>
+          <div class="cbox">
+            <a class="crow" :href="waLink" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>{{ p.whatsapp }}</b><em class="mono">Chat now</em></a>
+            <a class="crow" :href="'tel:' + p.phone"><span class="mono">Phone</span><b>{{ p.phone }}</b><em class="mono">Call</em></a>
+            <a class="crow" :href="gmailLink" target="_blank" rel="noopener"><span class="mono">Email</span><b>{{ p.email }}</b><em class="mono">Compose</em></a>
+            <p class="crow plain"><span class="mono">Based in</span><b>{{ p.location }}</b></p>
+            <a v-for="l in p.links" :key="l.url" class="crow" :href="l.url" target="_blank" rel="noopener"><span class="mono">Find me</span><b>{{ l.label }}</b><em class="mono">Open</em></a>
           </div>
         </div>
-        <form class="form" @submit.prevent="send">
+        <form class="form" @submit.prevent>
           <div class="row2">
-            <label>Name<input v-model.trim="form.name" required maxlength="120" autocomplete="name" /></label>
-            <label>Email<input v-model.trim="form.email" type="email" required maxlength="190" autocomplete="email" /></label>
+            <label>Name<input v-model.trim="form.name" maxlength="120" autocomplete="name" placeholder="Your name" /></label>
+            <label>Email<input v-model.trim="form.email" type="email" maxlength="190" autocomplete="email" placeholder="you@email.com" /></label>
           </div>
-          <label>Subject<input v-model.trim="form.subject" required maxlength="190" /></label>
-          <label>Message<textarea v-model.trim="form.message" required minlength="10" maxlength="4000" rows="5"></textarea></label>
-          <input v-model="form.website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website" />
-          <button class="btn solid" :disabled="sending">{{ sending ? 'Sending...' : 'Send message' }}</button>
-          <p v-if="status" class="msg" :class="{ err: !status.ok }" role="status">{{ status.text }}</p>
+          <label>Subject<input v-model.trim="form.subject" maxlength="190" placeholder="Project inquiry" /></label>
+          <label>Message<textarea v-model.trim="form.message" maxlength="2000" rows="5" placeholder="Tell me what you need and when."></textarea></label>
+          <div class="btns">
+            <a class="btn solid" :href="waLink" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn" :href="gmailLink" target="_blank" rel="noopener">Send by Gmail</a>
+          </div>
+          <p class="hint mono">Your message is filled in for you. Just press send in the app.</p>
         </form>
       </div>
     </section>
