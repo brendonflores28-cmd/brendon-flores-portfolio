@@ -70,6 +70,14 @@ return [
             ],
         ],
         [
+            'role' => 'ERP and business systems developer',
+            'points' => [
+                'Built point of sale, inventory, attendance, HR and accounting modules.',
+                'Set up secure login, user roles and activity logs.',
+                'Connected barcode scanning, receipts and sales reports.',
+            ],
+        ],
+        [
             'role' => 'Embedded systems and IoT developer',
             'points' => [
                 'Built and tested embedded and IoT hardware projects.',
@@ -108,12 +116,12 @@ return [
                             'Back end: Laravel and Node.js APIs, Python (FastAPI) services, MySQL and PostgreSQL databases',
                             'Lead capture: inquiry forms that save every request and email you instantly through Resend',
                             'Security: secure login with Laravel Sanctum, role-based access, validation, rate limiting and activity logs',
-                            'Business systems: online shops, point of sale, inventory, barcodes and receipts, attendance, HR and accounting',
                             'SEO: server-side rendering and Google Search Console setup so your site gets found',
                             'Smart features: OCR document reading and question answering with Google Gemini',
                             'Launch and support: deployment on Hostinger or Render with HTTPS, uptime monitoring and fixes after launch',
                         ],
                     ],
+                    ['name' => 'ERP and business systems', 'text' => 'One system to run the daily work of a business, built around how your team already operates.', 'list' => ['Point of sale with barcode scanning and printed receipts', 'Inventory and stock tracking across products and branches', 'Online shop connected to the same stock', 'Attendance, HR and payroll records', 'Accounting and sales reports', 'Role-based access, so each person only sees what they need']],
                     ['name' => 'Embedded systems and IoT', 'text' => 'Hardware projects, from the sensor to the finished system.', 'list' => ['Embedded hardware', 'Sensors and device integration', 'Troubleshooting']],
                 ],
             ],
