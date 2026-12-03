@@ -24,7 +24,7 @@ function toggleTheme() {
 
 const menu = ref(false)
 const resumeOpen = ref(false)
-const filters = reactive({})
+const filters = reactive({ 'graphic-designs': 'PRODUCTS' }) // show Products first; other groups appear when their button is tapped
 const visibleGroups = (s) => (filters[s.id] ? s.groups.filter((g) => g.label === filters[s.id]) : s.groups)
 const eyebrow = { ads: 'Ad creatives', 'graphic-designs': 'Visual archive', 'my-resume': 'Resume', 'video-samples': 'Motion and editing' }
 
