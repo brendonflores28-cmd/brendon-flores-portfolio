@@ -23,7 +23,7 @@ function toggleTheme() {
 
 const menu = ref(false)
 const resumeOpen = ref(false)
-const filters = reactive({ 'graphic-designs': 'Social Media Graphics' }) // show Social Media Graphics first; other groups appear when their button is tapped
+const filters = reactive({ 'graphic-designs': 'Social Media Graphics', 'video-samples': 'Edited reels' }) // show Social Media Graphics first; other groups appear when their button is tapped
 const visibleGroups = (s) => (filters[s.id] ? s.groups.filter((g) => g.label === filters[s.id]) : s.groups)
 // Pagination: groups with more than PER items are split into pages
 const PER = 10
