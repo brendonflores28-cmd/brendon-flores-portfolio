@@ -267,10 +267,6 @@ const hasResume = computed(() => !!media.resume)
 
           <h3 class="sub mono">Tools</h3>
           <dl class="rows"><div v-for="g in content.tools" :key="g.title" class="row"><dt>{{ g.title }}</dt><dd>{{ g.text }}</dd></div></dl>
-          <h3 class="sub mono">Experience</h3>
-          <div class="rows">
-            <div v-for="e in content.experience" :key="e.role" class="exp"><h4>{{ e.role }}</h4><ul><li v-for="x in e.points" :key="x">{{ x }}</li></ul></div>
-          </div>
           <h3 class="sub mono">Industries</h3>
           <div class="rows"><p class="row" style="display: block">{{ content.industries }}</p></div>
 
