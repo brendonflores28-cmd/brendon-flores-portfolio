@@ -310,3 +310,11 @@ a.crow:hover { background: var(--ink); color: var(--bg); }
 a.crow:hover span { color: inherit; }
 a.crow:hover em { border-color: var(--bg); }
 @media (max-width: 560px) { .crow { grid-template-columns: 1fr auto; } .crow span { grid-column: 1 / -1; } .crow.plain b { grid-column: 1 / -1; } }
+
+/* pagination */
+.group { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.pager button { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; min-width: 40px; padding: 9px 13px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.pager button:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
+.pager button.on { background: var(--ink); color: var(--bg); }
+.pager button:disabled { opacity: 0.35; cursor: default; }

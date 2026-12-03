@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import content from './data/content.json'
 import media from './data/media.json'
 import Gallery from './components/Gallery.vue'
@@ -26,6 +26,17 @@ const menu = ref(false)
 const resumeOpen = ref(false)
 const filters = reactive({ 'graphic-designs': 'Social Media Graphics' }) // show Social Media Graphics first; other groups appear when their button is tapped
 const visibleGroups = (s) => (filters[s.id] ? s.groups.filter((g) => g.label === filters[s.id]) : s.groups)
+// Pagination: groups with more than PER items are split into pages
+const PER = 10
+const pages = reactive({})
+const gkey = (s, g, gi) => s.id + '-' + (g.label || gi)
+const pageOf = (k) => pages[k] || 1
+const pageCount = (g) => Math.ceil(g.items.length / PER)
+const pageItems = (k, g) => (g.items.length > PER ? g.items.slice((pageOf(k) - 1) * PER, pageOf(k) * PER) : g.items)
+function goPage(k, g, n) {
+  pages[k] = Math.min(Math.max(n, 1), pageCount(g))
+  nextTick(() => document.getElementById('grp-' + k)?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+}
 const eyebrow = { ads: 'Ad creatives', 'graphic-designs': 'Visual archive', 'my-resume': 'Resume', 'video-samples': 'Motion and editing' }
 
 // Tap-to-copy with a small toast
@@ -175,9 +186,14 @@ const hasResume = computed(() => !!media.resume)
           </div>
         </div>
 
-        <div v-for="(g, gi) in visibleGroups(s)" :key="g.label || gi" class="group">
+        <div v-for="(g, gi) in visibleGroups(s)" :key="g.label || gi" :id="'grp-' + gkey(s, g, gi)" class="group">
           <h3 v-if="g.label" class="mono">{{ g.label }} <span>{{ g.items.length }}</span></h3>
-          <Gallery :items="g.items" />
+          <Gallery :items="pageItems(gkey(s, g, gi), g)" />
+          <nav v-if="g.items.length > PER" class="pager" :aria-label="'Pages for ' + (g.label || s.name)">
+            <button type="button" :disabled="pageOf(gkey(s, g, gi)) === 1" @click="goPage(gkey(s, g, gi), g, pageOf(gkey(s, g, gi)) - 1)">&larr; Prev</button>
+            <button v-for="n in pageCount(g)" :key="n" type="button" :class="{ on: pageOf(gkey(s, g, gi)) === n }" :aria-current="pageOf(gkey(s, g, gi)) === n ? 'page' : null" @click="goPage(gkey(s, g, gi), g, n)">{{ n }}</button>
+            <button type="button" :disabled="pageOf(gkey(s, g, gi)) === pageCount(g)" @click="goPage(gkey(s, g, gi), g, pageOf(gkey(s, g, gi)) + 1)">Next &rarr;</button>
+          </nav>
         </div>
       </div>
     </section>
