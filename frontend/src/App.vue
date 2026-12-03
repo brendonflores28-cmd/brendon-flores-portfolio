@@ -12,7 +12,7 @@ const p = content.profile
 // Sections follow the order of the Google Drive folder, then the written sections.
 const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0)
 const driveSections = media.sections.map((s) => ({ ...s, total: count(s) }))
-const nav = [...driveSections.map((s) => [s.id, s.name]), ['projects', 'Projects'], ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
+const nav = [...driveSections.map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
 const active = ref('')
 const theme = ref(typeof document !== 'undefined' ? document.documentElement.dataset.theme || 'light' : 'light')
 
@@ -59,7 +59,6 @@ driveSections.forEach((s) => {
     ? { title: 'Resume', desc: 'Skills, experience and education on one page.', badge: 'PDF', img: '' }
     : { title: s.name, desc: s.id === 'video-samples' ? 'Short-form reels and edits.' : s.id === 'ads' ? 'Ad creatives for social media.' : 'Book covers, product designs and thumbnails.', badge: s.total + ' files', img: firstImg(s) }
 })
-previewFor.projects = { title: 'Projects', desc: 'Kawasaki Z800: one photo, five poster styles.', badge: '1 project', img: url('kawasaki/style-2-sm.webp') }
 previewFor.about = { title: 'About', desc: 'Who I am, how I work and the tools I use.', badge: 'Profile', img: stock('photo1.webp') }
 previewFor.services = { title: 'Services', desc: 'Social media, design, video and websites.', badge: 'What I do', img: stock('photo3.webp') }
 previewFor.contact = { title: 'Contact', desc: 'Email, WhatsApp or the form.', badge: 'Get in touch', img: stock('photo2.webp') }
@@ -141,10 +140,9 @@ const hasResume = computed(() => !!media.resume)
               <a v-for="(s, i) in driveSections" :key="s.id" :href="'#' + s.id" @mouseenter="showPrev($event, s.id)" @mousemove="movePrev">
                 <small>{{ pad(i) }}</small><span>{{ s.name }}</span><em>{{ s.resume ? 'PDF' : s.total }}</em>
               </a>
-              <a href="#projects" @mouseenter="showPrev($event, 'projects')" @mousemove="movePrev"><small>{{ pad(driveSections.length) }}</small><span>Projects</span><em>1</em></a>
-              <a href="#about" @mouseenter="showPrev($event, 'about')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 1) }}</small><span>About</span><em></em></a>
-              <a href="#services" @mouseenter="showPrev($event, 'services')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 2) }}</small><span>Services</span><em></em></a>
-              <a href="#contact" @mouseenter="showPrev($event, 'contact')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 3) }}</small><span>Contact</span><em class="acc">Inquire</em></a>
+              <a href="#about" @mouseenter="showPrev($event, 'about')" @mousemove="movePrev"><small>{{ pad(driveSections.length) }}</small><span>About</span><em></em></a>
+              <a href="#services" @mouseenter="showPrev($event, 'services')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 1) }}</small><span>Services</span><em></em></a>
+              <a href="#contact" @mouseenter="showPrev($event, 'contact')" @mousemove="movePrev"><small>{{ pad(driveSections.length + 2) }}</small><span>Contact</span><em class="acc">Inquire</em></a>
             </nav>
           </div>
         </div>
@@ -180,22 +178,6 @@ const hasResume = computed(() => !!media.resume)
         <div v-for="(g, gi) in visibleGroups(s)" :key="g.label || gi" class="group">
           <h3 v-if="g.label" class="mono">{{ g.label }} <span>{{ g.items.length }}</span></h3>
           <Gallery :items="g.items" />
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="sec">
-      <div class="wrap">
-        <div class="sec-head"><div><h2>Projects</h2></div></div>
-        <div class="pgrid">
-          <a class="pcard" href="projects/kawasaki-z800/">
-            <span class="ph"><img :src="url('kawasaki/style-2-sm.webp')" alt="Kawasaki Z800 poster on a black background with yellow type and a warm glow" width="540" height="675" loading="lazy" decoding="async" /></span>
-            <span class="pbody">
-              <b>Kawasaki Z800</b>
-              <span>5 styles, one photo</span>
-            </span>
-            <span class="cap mono"><span>Graphic design</span><span>View project &rarr;</span></span>
-          </a>
         </div>
       </div>
     </section>
