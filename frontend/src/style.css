@@ -318,3 +318,9 @@ a.crow:hover em { border-color: var(--bg); }
 .pager button:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
 .pager button.on { background: var(--ink); color: var(--bg); }
 .pager button:disabled { opacity: 0.35; cursor: default; }
+
+/* portrait in About */
+.about-side { display: grid; gap: 14px; align-content: start; }
+.portrait { margin: 0; border: 1px solid var(--line); background: var(--soft); max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.portrait:hover img { transform: scale(1.02); }
