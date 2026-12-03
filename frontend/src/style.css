@@ -324,3 +324,4 @@ a.crow:hover em { border-color: var(--bg); }
 .portrait { margin: 0; border: 1px solid var(--line); background: var(--soft); max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 .portrait:hover img { transform: scale(1.02); }
+.two > .prose { align-content: start; }
