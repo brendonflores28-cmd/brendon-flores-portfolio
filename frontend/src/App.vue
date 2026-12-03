@@ -4,7 +4,6 @@ import content from './data/content.json'
 import media from './data/media.json'
 import Gallery from './components/Gallery.vue'
 import Story from './components/Story.vue'
-import Strip from './components/Strip.vue'
 import { url, file, brand, stock } from './media.js'
 
 const p = content.profile
@@ -259,17 +258,7 @@ const hasResume = computed(() => !!media.resume)
             <div v-for="f in content.about.facts" :key="f.l"><dt>{{ f.n }}</dt><dd>{{ f.l }}</dd></div>
           </dl>
         </div>
-        <Strip />
         <div class="wrap">
-          <h3 class="sub mono">Why work with me</h3>
-          <ul class="why"><li v-for="x in content.about.why" :key="x">{{ x }}</li></ul>
-          <p class="avail"><span class="mono">Availability</span>{{ content.about.availability }}</p>
-
-          <h3 class="sub mono">Tools</h3>
-          <dl class="rows"><div v-for="g in content.tools" :key="g.title" class="row"><dt>{{ g.title }}</dt><dd>{{ g.text }}</dd></div></dl>
-          <h3 class="sub mono">Industries</h3>
-          <div class="rows"><p class="row" style="display: block">{{ content.industries }}</p></div>
-
           <div class="afhim">
             <div class="sample">
               <img class="logo logo-light" :src="brand('darren-logo-light.webp')" width="640" height="205" alt="Darren Smith Painting PTY LTD logo" loading="lazy" decoding="async" />
