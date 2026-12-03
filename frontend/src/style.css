@@ -467,3 +467,7 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 .crow .ct b { overflow-wrap: anywhere; }
 .crow em { white-space: nowrap; }
 @media (max-width: 560px) { .crow .ct b { font-size: 0.9rem; } .crow em { padding: 5px 9px; } }
+
+/* resume shown as page images (phones download embedded PDFs instead of showing them) */
+.resume-pages { display: grid; gap: 16px; margin-top: 28px; max-width: 900px; }
+.resume-pages img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }

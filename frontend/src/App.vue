@@ -10,7 +10,7 @@ const p = content.profile
 // Sections follow the order of the Google Drive folder, then the written sections.
 const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0)
 const nice = (t) => (t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s/])([a-z])/g, (m, p, c) => p + c.toUpperCase()) : t)
-const driveSections = media.sections.map((s) => ({ ...s, name: nice(s.name), groups: s.groups.map((g) => ({ ...g, label: nice(g.label) })), total: count(s) }))
+const driveSections = [...media.sections].sort((x, y) => !!x.resume - !!y.resume).map((s) => ({ ...s, name: nice(s.name), groups: s.groups.map((g) => ({ ...g, label: nice(g.label) })), total: count(s) }))
 const nav = [...driveSections.map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
 const active = ref('')
 const theme = ref(typeof document !== 'undefined' ? document.documentElement.dataset.theme || 'light' : 'light')
@@ -223,12 +223,11 @@ const hasResume = computed(() => !!media.resume)
           <div class="resume-row">
             <p>{{ content.resume.text }}</p>
             <div class="btns">
-              <button type="button" class="btn solid" @click="resumeOpen = true">View resume</button>
-              <a class="btn" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
+              <a class="btn solid" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
             </div>
           </div>
-          <div v-if="media.resumePreview" class="resume-frame">
-            <img :src="url(media.resumePreview)" alt="First page of the resume" width="900" height="1165" loading="lazy" decoding="async" />
+          <div class="resume-pages">
+            <img v-for="n in 2" :key="n" :src="file('files/resume-' + (n - 1) + '.webp')" :alt="'Resume page ' + n" width="1224" height="1583" loading="lazy" decoding="async" />
           </div>
         </div>
 
@@ -344,15 +343,4 @@ const hasResume = computed(() => !!media.resume)
   </div>
 
   <div class="toast mono" :class="{ on: toast.show }" role="status"><i class="dot"></i>{{ toast.text }}</div>
-
-  <div v-if="resumeOpen && hasResume" class="rmodal" role="dialog" aria-modal="true" aria-label="Resume" @click.self="resumeOpen = false">
-    <div class="rbox">
-      <div class="rhead"><span class="mono">Resume / PDF</span><button type="button" aria-label="Close resume" @click="resumeOpen = false">&times;</button></div>
-      <iframe class="rframe" :src="file(media.resume.file) + '#view=FitH'" title="Resume PDF"></iframe>
-      <div class="rfoot btns">
-        <a class="btn solid" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
-        <a class="btn" :href="file(media.resume.file)" target="_blank" rel="noopener">Open in new tab</a>
-      </div>
-    </div>
-  </div>
 </template>
