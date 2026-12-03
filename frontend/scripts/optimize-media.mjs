@@ -109,8 +109,10 @@ for (const g of folders) {
     fs.rmSync(tmpIn, { force: true })
   })
   const clean = items.filter(Boolean)
-  clean.forEach((it, n) => { if (it.kind === 'image') it.title = (groupName || secName).replace(/^THUMBNAILS / /, '') + ' ' + (n + 1); else if (/^(Video )?d+/.test(it.title) || /(d+)/.test(it.title)) it.title = 'Sample ' + (n + 1) })
-  if (clean.length) sec.groups.push({ label: groupName || null, items: clean })
+  clean.forEach((it, n) => { if (it.kind === 'image') it.title = (groupName || secName).replace(/^THUMBNAILS \/ /, '') + ' ' + (n + 1); else if (/^(Video )?\d+/.test(it.title) || /(\d+)/.test(it.title)) it.title = 'Sample ' + (n + 1) })
+  const relabel = { 'AI Generated': 'Edited reels', 'Mixed Ai and Real': 'Mixed edits' }
+  const label = secName === 'Video Samples' ? relabel[groupName] || groupName || 'Real footage' : groupName || null
+  if (clean.length) sec.groups.push({ label, items: clean })
 }
 
 fs.writeFileSync(DATA, JSON.stringify({ sections: sections.filter((s) => s.groups.length || s.resume), resume }))
