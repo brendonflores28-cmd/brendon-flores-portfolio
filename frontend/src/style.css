@@ -310,3 +310,39 @@ a.crow:hover { background: var(--ink); color: var(--bg); }
 a.crow:hover span { color: inherit; }
 a.crow:hover em { border-color: var(--bg); }
 @media (max-width: 560px) { .crow { grid-template-columns: 1fr auto; } .crow span { grid-column: 1 / -1; } .crow.plain b { grid-column: 1 / -1; } }
+
+/* projects: card + project page */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 340px)); gap: 14px; }
+.pcard { display: block; border: 1px solid var(--line); text-decoration: none; background: var(--bg); transition: border-color 0.15s; }
+.pcard:hover { border-color: var(--accent); }
+.pcard .ph, .fig .ph { display: block; width: 100%; overflow: hidden; background: var(--soft); aspect-ratio: 4 / 5; }
+.pcard img, .fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pbody { display: grid; gap: 4px; padding: 14px 14px 12px; }
+.pbody b { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.pbody span { color: var(--muted); }
+.pcard .cap, .fig .cap { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 9px 11px; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0; }
+.pcard:hover .cap { color: var(--accent); }
+.proj-head { padding: clamp(36px, 6vw, 72px) 0 clamp(28px, 4vw, 48px); }
+.proj-head h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; font-size: clamp(2.2rem, 8vw, 6rem); margin: 10px 0 32px; }
+.proj-head h1 span { display: block; font-family: var(--sans); font-size: clamp(1rem, 2.4vw, 1.5rem); text-transform: none; letter-spacing: 0; color: var(--muted); margin-top: 12px; }
+.crumbs { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.crumbs a { text-decoration: none; }
+.proj-meta { margin-top: 0; }
+.bar .back { margin-right: 6px; align-self: center; }
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 760px; align-items: start; }
+.fig { margin: 0; border: 1px solid var(--line); background: var(--bg); }
+.fig button.ph { cursor: zoom-in; }
+.five { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.five .cap { flex-direction: column; gap: 4px; text-transform: none; letter-spacing: 0.02em; font-size: 0.7rem; }
+.five .cap span:first-child { text-transform: uppercase; color: var(--ink); letter-spacing: 0.06em; }
+.modal .ttl a { color: #fff; text-decoration: underline; }
+@media (max-width: 1100px) {
+  .five { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
+  .five .fig { flex: 0 0 min(300px, 72vw); scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .five { display: grid; grid-template-columns: 1fr; overflow: visible; }
+  .five .fig { flex: none; }
+  .ba { gap: 10px; }
+  .proj-head .two { grid-template-columns: 1fr; }
+}
