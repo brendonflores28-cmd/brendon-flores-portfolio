@@ -155,7 +155,6 @@ const hasResume = computed(() => !!media.resume)
           <div>
             <h2>{{ s.name }}</h2>
           </div>
-          <span v-if="!s.resume" class="count mono">{{ s.total }} files</span>
         </div>
 
         <div v-if="s.groups.length > 1 && !s.resume" class="pills" role="group" :aria-label="'Filter ' + s.name">
