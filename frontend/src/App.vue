@@ -69,7 +69,7 @@ const sec = (id) => driveSections.find((s) => s.id === id)
 const thumb = (it) => (it ? url(it.kind === 'video' ? it.poster : it.grid) : '')
 const featured = [
   { id: 'graphic-designs', title: 'Graphic Designs', icon: 'palette', img: thumb(sec('graphic-designs')?.groups[0]?.items[1]) },
-  { id: 'ads', title: 'Ads & Campaigns', icon: 'layers', img: thumb(sec('ads')?.groups[0]?.items[0]) },
+  { id: 'ads', title: 'Ads & Campaigns', icon: 'layers', img: thumb(sec('ads')?.groups[0]?.items[1]) },
   { id: 'video-samples', title: 'Video Samples', icon: 'video', img: thumb(sec('video-samples')?.groups[0]?.items[0]) },
 ]
 const previewFor = {}
