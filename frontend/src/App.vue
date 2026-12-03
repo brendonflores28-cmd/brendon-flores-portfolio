@@ -95,12 +95,41 @@ onMounted(() => {
   spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) active.value = e.target.id }), { rootMargin: '-40% 0px -55% 0px' })
   nav.forEach(([id]) => { const el = document.getElementById(id); if (el) spy.observe(el) })
   window.addEventListener('keydown', onKey)
+  document.addEventListener('click', onAnchor)
+  ;['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopNav, { passive: true }))
 })
 onBeforeUnmount(() => {
   spy?.disconnect()
   window.removeEventListener('keydown', onKey)
+  document.removeEventListener('click', onAnchor)
+  ;['wheel', 'touchstart'].forEach((ev) => window.removeEventListener(ev, stopNav))
 })
 
+// Reliable in-page navigation: jump straight to the section and re-correct while layout settles
+// (lazy images, videos and the pinned story band can shift things after the first jump).
+let navTimers = []
+const stopNav = () => { navTimers.forEach(clearTimeout); navTimers = [] }
+function goTo(id) {
+  const el = id === 'top' ? null : document.getElementById(id)
+  const off = () => document.querySelector('.bar')?.offsetHeight || 0
+  const target = () => (el ? el.getBoundingClientRect().top + window.scrollY - off() : 0)
+  stopNav()
+  window.scrollTo({ top: target(), behavior: 'instant' })
+  ;[100, 300, 700, 1400].forEach((t) => navTimers.push(setTimeout(() => {
+    if (Math.abs(target() - window.scrollY) > 3) window.scrollTo({ top: target(), behavior: 'instant' })
+  }, t)))
+  try { history.replaceState(null, '', '#' + id) } catch (e) { /* ignore */ }
+}
+function onAnchor(e) {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return
+  const link = e.target.closest?.('a[href^="#"]')
+  if (!link) return
+  const id = link.getAttribute('href').slice(1)
+  if (!id || (id !== 'top' && !document.getElementById(id))) return
+  e.preventDefault()
+  menu.value = false
+  goTo(id)
+}
 const form = reactive({ name: '', email: '', subject: '', message: '' })
 const who = () => (form.name ? 'Hi Brendon, this is ' + form.name + '.' : 'Hi Brendon,')
 const ask = () => form.message || 'I saw your portfolio and I would like to talk about a project.'
@@ -139,7 +168,10 @@ const hasResume = computed(() => !!media.resume)
     <section class="hero">
       <div class="wrap">
         <div class="status mono"><span><i class="dot"></i>Available for select brands and projects</span><span>Portfolio {{ new Date().getFullYear() }}</span></div>
-        <h1>Brendon<br />Flores</h1>
+        <div class="hero-top">
+          <h1>Brendon<br />Flores</h1>
+          <figure class="portrait portrait-hero"><img :src="brand('brendon-flores-hero.webp')" alt="Portrait of Brendon Flores in a navy suit and black tie" width="720" height="900" fetchpriority="high" decoding="async" /></figure>
+        </div>
         <div class="hero-cols">
           <div>
             <p class="intro">{{ p.intro }}</p>
@@ -204,10 +236,7 @@ const hasResume = computed(() => !!media.resume)
         <div class="wrap">
           <div class="sec-head"><div><h2>About</h2></div></div>
           <div class="two">
-            <div class="about-side">
-              <figure class="portrait"><img :src="brand('brendon-flores.webp')" alt="Portrait of Brendon Flores in a navy suit and black tie" width="720" height="900" loading="lazy" decoding="async" /></figure>
-              <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
-            </div>
+            <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
             <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
           </div>
           <dl class="facts-big">
