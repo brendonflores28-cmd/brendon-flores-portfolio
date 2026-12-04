@@ -503,3 +503,7 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 #about .about-photo { width: 100%; max-width: 620px; aspect-ratio: 4 / 5; }
 #about .prose { font-size: clamp(1.1rem, 1.5vw, 1.45rem); max-width: none; }
 @media (max-width: 860px) { #about .wrap { width: calc(100% - 28px); } #about .two { grid-template-columns: 1fr; } #about .about-photo { max-width: 420px; } }
+
+#about .about-main { display: grid; gap: 28px; align-content: start; }
+#about .about-main .facts-big { margin-top: 0; }
+#about .about-main .facts-big dt { font-size: clamp(2rem, 4vw, 3.4rem); }

@@ -241,11 +241,13 @@ const hasResume = computed(() => !!media.resume)
               <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
               <figure class="portrait about-photo"><img :src="brand('brendon-flores-hero.webp')" alt="Portrait of Brendon Flores" width="720" height="900" loading="lazy" decoding="async" /></figure>
             </div>
-            <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
+            <div class="about-main">
+              <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
+            <dl class="facts-big">
+              <div v-for="f in content.about.facts" :key="f.l"><dt>{{ f.n }}</dt><dd>{{ f.l }}</dd></div>
+            </dl>
+            </div>
           </div>
-          <dl class="facts-big">
-            <div v-for="f in content.about.facts" :key="f.l"><dt>{{ f.n }}</dt><dd>{{ f.l }}</dd></div>
-          </dl>
         </div>
         <div class="wrap">
         </div>
