@@ -491,3 +491,4 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 #graphic-designs .wrap, #ads .wrap, #video-samples .wrap { width: min(1760px, 100% - 48px); }
 .masonry { columns: 5 240px; column-gap: 12px; }
 @media (max-width: 860px) { #graphic-designs .wrap, #ads .wrap, #video-samples .wrap { width: calc(100% - 28px); } }
+@media (max-width: 860px) { .masonry { columns: 2 140px; column-gap: 8px; } }
