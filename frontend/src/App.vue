@@ -12,7 +12,10 @@ const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0)
 const nice = (t) => (t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s/])([a-z])/g, (m, p, c) => p + c.toUpperCase()) : t)
 const driveSections = [...media.sections].sort((x, y) => !!x.resume - !!y.resume).map((s) => ({ ...s, name: nice(s.name), groups: s.groups.map((g) => ({ ...g, label: nice(g.label) })), total: count(s) }))
 const nav = [...driveSections.map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
-const active = ref('')
+const pageIds = ['graphic-designs', 'ads', 'video-samples', 'my-resume', 'about', 'services', 'contact']
+const fromHash = () => { const h = (typeof location !== 'undefined' ? location.hash : '').slice(1); return pageIds.includes(h) ? h : 'home' }
+const page = ref(fromHash())
+const active = computed(() => (page.value === 'home' ? '' : page.value))
 const theme = ref(typeof document !== 'undefined' ? document.documentElement.dataset.theme || 'light' : 'light')
 
 function toggleTheme() {
@@ -95,46 +98,35 @@ function onKey(e) {
   if (e.key === 'Escape') { menu.value = false; resumeOpen.value = false }
 }
 
-let spy
 onMounted(() => {
-  spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) active.value = e.target.id }), { rootMargin: '-40% 0px -55% 0px' })
-  nav.forEach(([id]) => { const el = document.getElementById(id); if (el) spy.observe(el) })
   window.addEventListener('keydown', onKey)
+  window.addEventListener('popstate', onPop)
   document.addEventListener('click', onAnchor)
-  ;['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopNav, { passive: true }))
+  if (page.value !== 'home') window.scrollTo({ top: 0, behavior: 'instant' })
 })
 onBeforeUnmount(() => {
-  spy?.disconnect()
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener('popstate', onPop)
   document.removeEventListener('click', onAnchor)
-  ;['wheel', 'touchstart'].forEach((ev) => window.removeEventListener(ev, stopNav))
 })
 
-// Reliable in-page navigation: jump straight to the section and re-correct while layout settles
-// (lazy images, videos and the pinned story band can shift things after the first jump).
-let navTimers = []
-const stopNav = () => { navTimers.forEach(clearTimeout); navTimers = [] }
-function goTo(id) {
-  const el = id === 'top' ? null : document.getElementById(id)
-  const off = () => document.querySelector('.bar')?.offsetHeight || 0
-  const target = () => (el ? el.getBoundingClientRect().top + window.scrollY - off() : 0)
-  stopNav()
-  window.scrollTo({ top: target(), behavior: 'instant' })
-  ;[100, 300, 700, 1400].forEach((t) => navTimers.push(setTimeout(() => {
-    if (Math.abs(target() - window.scrollY) > 3) window.scrollTo({ top: target(), behavior: 'instant' })
-  }, t)))
-  try { history.replaceState(null, '', '#' + id) } catch (e) { /* ignore */ }
+// Each menu item is its own page: show one section at a time and start at the top.
+function showPage(id, push = true) {
+  page.value = pageIds.includes(id) ? id : 'home'
+  menu.value = false
+  if (push) { try { history.pushState(null, '', page.value === 'home' ? location.pathname + location.search : '#' + page.value) } catch (e) { /* ignore */ } }
+  window.scrollTo({ top: 0, behavior: 'instant' })
 }
 function onAnchor(e) {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return
   const link = e.target.closest?.('a[href^="#"]')
   if (!link) return
   const id = link.getAttribute('href').slice(1)
-  if (!id || (id !== 'top' && !document.getElementById(id))) return
+  if (id !== 'top' && !pageIds.includes(id)) return
   e.preventDefault()
-  menu.value = false
-  goTo(id)
+  showPage(id === 'top' ? 'home' : id)
 }
+const onPop = () => showPage(fromHash(), false)
 const form = reactive({ name: '', email: '', subject: '', message: '' })
 const who = () => (form.name ? 'Hi Brendon, this is ' + form.name + '.' : 'Hi Brendon,')
 const ask = () => form.message || 'I saw your portfolio and I would like to talk about a project.'
@@ -170,7 +162,7 @@ const hasResume = computed(() => !!media.resume)
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section v-show="page === 'home'" class="hero">
       <div class="wrap hero-grid">
         <div class="hero-head">
           <p class="status mono"><i class="dot"></i>Available for select brands and projects</p>
@@ -205,7 +197,7 @@ const hasResume = computed(() => !!media.resume)
       </div>
     </section>
 
-    <section v-for="s in driveSections" :id="s.id" :key="s.id" class="sec">
+    <section v-for="s in driveSections" v-show="page === s.id" :id="s.id" :key="s.id" class="sec">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -252,7 +244,7 @@ const hasResume = computed(() => !!media.resume)
       </div>
     </section>
 
-    <div id="about">
+    <div v-show="page === 'about'" id="about">
       <section class="sec about">
         <div class="wrap">
           <div class="sec-head"><div><h2>About</h2></div></div>
@@ -269,7 +261,7 @@ const hasResume = computed(() => !!media.resume)
       </section>
     </div>
 
-    <section id="services" class="sec">
+    <section v-show="page === 'services'" id="services" class="sec">
       <div class="wrap">
         <div class="sec-head"><div><h2>Services</h2></div></div>
         <p class="prose" style="margin-bottom: 8px">{{ content.services.intro }}</p>
@@ -287,7 +279,7 @@ const hasResume = computed(() => !!media.resume)
       </div>
     </section>
 
-    <section id="contact" class="sec">
+    <section v-show="page === 'contact'" id="contact" class="sec">
       <div class="wrap two">
         <div>
           <div class="sec-head"><div><h2>Contact</h2></div></div>
