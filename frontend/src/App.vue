@@ -68,11 +68,6 @@ const firstImg = (s) => {
 }
 const sec = (id) => driveSections.find((s) => s.id === id)
 const thumb = (it) => (it ? url(it.kind === 'video' ? it.poster : it.grid) : '')
-const featured = [
-  { id: 'graphic-designs', title: 'Graphic Designs', icon: 'palette', img: thumb(sec('graphic-designs')?.groups[0]?.items[1]) },
-  { id: 'ads', title: 'Ads & Campaigns', icon: 'layers', img: thumb(sec('ads')?.groups[0]?.items[1]) },
-  { id: 'video-samples', title: 'Video Samples', icon: 'video', img: thumb(sec('video-samples')?.groups[0]?.items[0]) },
-]
 const previewFor = {}
 driveSections.forEach((s) => {
   previewFor[s.id] = s.resume
@@ -179,21 +174,6 @@ const hasResume = computed(() => !!media.resume)
             <a class="btn solid" href="#graphic-designs">See my work <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             <a class="btn" href="#contact">Contact me <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a>
           </div>
-        </div>
-      </div>
-      <div class="wrap feat">
-        <div class="feat-head"><h2 class="mono">Featured work</h2><span class="rule"></span><a class="mono" href="#graphic-designs">View all work &rarr;</a></div>
-        <div class="feat-grid">
-          <a v-for="f in featured" :key="f.id" class="fcard" :href="'#' + f.id">
-            <img :src="f.img" alt="" width="540" height="675" loading="lazy" decoding="async" />
-            <span class="fl">
-              <svg v-if="f.icon === 'palette'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.4-.8-.4-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10" cy="7.5" r="1" /><circle cx="14.5" cy="7.5" r="1" /></svg>
-              <svg v-else-if="f.icon === 'layers'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
-              <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3z" /></svg>
-              <b>{{ f.title }}</b>
-              <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </span>
-          </a>
         </div>
       </div>
     </section>
