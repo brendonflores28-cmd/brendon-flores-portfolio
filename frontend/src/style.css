@@ -492,3 +492,7 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 .masonry { columns: 5 240px; column-gap: 12px; }
 @media (max-width: 860px) { #graphic-designs .wrap, #ads .wrap, #video-samples .wrap { width: calc(100% - 28px); } }
 @media (max-width: 860px) { .masonry { columns: 2 140px; column-gap: 8px; } }
+
+/* about portrait */
+.about-side { display: grid; gap: 20px; align-content: start; }
+.about-photo { width: min(360px, 100%); max-width: none; border-radius: 20px; }

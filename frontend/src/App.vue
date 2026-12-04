@@ -237,7 +237,10 @@ const hasResume = computed(() => !!media.resume)
         <div class="wrap">
           <div class="sec-head"><div><h2>About</h2></div></div>
           <div class="two">
-            <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
+            <div class="about-side">
+              <p class="mono" style="color: var(--muted)">{{ content.about.label }}</p>
+              <figure class="portrait about-photo"><img :src="brand('brendon-flores-hero.webp')" alt="Portrait of Brendon Flores" width="720" height="900" loading="lazy" decoding="async" /></figure>
+            </div>
             <div class="prose"><p v-for="t in content.about.paragraphs" :key="t">{{ t }}</p></div>
           </div>
           <dl class="facts-big">
