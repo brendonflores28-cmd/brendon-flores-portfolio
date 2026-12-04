@@ -219,17 +219,6 @@
       ],
       "url": "https://www.darrensmithpainting.com.au/",
       "logo": true
-    },
-    {
-      "name": "Afhim Wear",
-      "text": "An e-commerce website built end to end: front end, back end and database.",
-      "tags": [
-        "E-commerce",
-        "PHP",
-        "MySQL",
-        "Firestore"
-      ],
-      "url": ""
     }
   ]
 }

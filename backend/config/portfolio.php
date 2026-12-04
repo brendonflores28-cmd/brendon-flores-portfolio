@@ -96,7 +96,6 @@ return [
 
     'websites' => [
         ['name' => 'Darren Smith Painting', 'text' => 'A business website for a painting company, built to show the work and bring in enquiries.', 'tags' => ['Business website'], 'url' => 'https://www.darrensmithpainting.com.au/', 'logo' => true],
-        ['name' => 'Afhim Wear', 'text' => 'An e-commerce website built end to end: front end, back end and database.', 'tags' => ['E-commerce', 'PHP', 'MySQL', 'Firestore'], 'url' => '', 'logo' => false],
     ],
 
     'services' => [
