@@ -507,3 +507,5 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 #about .about-main { display: grid; gap: 28px; align-content: start; }
 #about .about-main .facts-big { margin-top: 0; }
 #about .about-main .facts-big dt { font-size: clamp(2rem, 4vw, 3.4rem); }
+#about .about-photo { max-width: 440px; }
+#about .two { grid-template-columns: minmax(280px, 440px) 1fr; }
