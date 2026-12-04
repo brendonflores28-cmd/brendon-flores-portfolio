@@ -486,3 +486,8 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 .site .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .site .tags span { border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .site .btn { justify-self: start; }
+
+/* use the full screen width on the work pages */
+#graphic-designs .wrap, #ads .wrap, #video-samples .wrap { width: min(1760px, 100% - 48px); }
+.masonry { columns: 5 240px; column-gap: 12px; }
+@media (max-width: 860px) { #graphic-designs .wrap, #ads .wrap, #video-samples .wrap { width: calc(100% - 28px); } }
