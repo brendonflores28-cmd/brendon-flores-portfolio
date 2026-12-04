@@ -471,3 +471,18 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 /* resume shown as page images (phones download embedded PDFs instead of showing them) */
 .resume-pages { display: grid; gap: 16px; margin-top: 28px; max-width: 900px; }
 .resume-pages img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+
+/* resume page: use the full width */
+.resume-pages { max-width: none; margin-top: 20px; gap: 14px; }
+#my-resume .wrap { width: min(1400px, 100% - 24px); }
+/* websites page */
+.sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 28px; }
+.site { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 24px; display: grid; gap: 14px; align-content: start; }
+.site .logo { width: min(280px, 100%); height: auto; }
+.site .logo-dark { display: none; }
+:root[data-theme='dark'] .site .logo-light { display: none; }
+:root[data-theme='dark'] .site .logo-dark { display: block; }
+.site-name { font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.02em; }
+.site .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.site .tags span { border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.site .btn { justify-self: start; }

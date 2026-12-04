@@ -11,8 +11,8 @@ const p = content.profile
 const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0)
 const nice = (t) => (t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s/])([a-z])/g, (m, p, c) => p + c.toUpperCase()) : t)
 const driveSections = [...media.sections].sort((x, y) => !!x.resume - !!y.resume).map((s) => ({ ...s, name: nice(s.name), groups: s.groups.map((g) => ({ ...g, label: nice(g.label) })), total: count(s) }))
-const nav = [...driveSections.map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
-const pageIds = ['graphic-designs', 'ads', 'video-samples', 'my-resume', 'about', 'services', 'contact']
+const nav = [...driveSections.filter((s) => !s.resume).map((s) => [s.id, s.name]), ['websites', 'Websites'], ...driveSections.filter((s) => s.resume).map((s) => [s.id, s.name]), ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']]
+const pageIds = ['graphic-designs', 'ads', 'video-samples', 'websites', 'my-resume', 'about', 'services', 'contact']
 const fromHash = () => { const h = (typeof location !== 'undefined' ? location.hash : '').slice(1); return pageIds.includes(h) ? h : 'home' }
 const page = ref(fromHash())
 const active = computed(() => (page.value === 'home' ? '' : page.value))
@@ -79,6 +79,7 @@ driveSections.forEach((s) => {
     ? { title: 'Resume', desc: 'Skills, experience and education on one page.', badge: 'PDF', img: '' }
     : { title: s.name, desc: s.id === 'video-samples' ? 'Short-form reels and edits.' : s.id === 'ads' ? 'Ad creatives for social media.' : 'Book covers, product designs and thumbnails.', badge: s.total + ' files', img: firstImg(s) }
 })
+previewFor.websites = { title: 'Websites', desc: 'Sites and systems I built.', badge: 'Web', img: '' }
 previewFor.about = { title: 'About', desc: 'Who I am, how I work and the tools I use.', badge: 'Profile', img: stock('photo1.webp') }
 previewFor.services = { title: 'Services', desc: 'Social media, design, video and websites.', badge: 'What I do', img: stock('photo3.webp') }
 previewFor.contact = { title: 'Contact', desc: 'Email, WhatsApp or the form.', badge: 'Get in touch', img: stock('photo2.webp') }
@@ -214,12 +215,11 @@ const hasResume = computed(() => !!media.resume)
           <div class="resume-row">
             <p>{{ content.resume.text }}</p>
             <div class="btns">
-              <button type="button" class="btn solid" :aria-expanded="resumeOpen" @click="resumeOpen = !resumeOpen">{{ resumeOpen ? 'Close resume' : 'Open resume' }}</button>
-              <a class="btn" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
+              <a class="btn solid" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
             </div>
           </div>
-          <div v-if="resumeOpen" class="resume-pages">
-            <img v-for="n in 2" :key="n" :src="file('files/resume-' + (n - 1) + '.webp')" :alt="'Resume page ' + n" width="1224" height="1583" loading="lazy" decoding="async" />
+          <div class="resume-pages">
+            <img v-for="n in 2" :key="n" :src="file('files/resume-' + (n - 1) + '.webp')" :alt="'Resume page ' + n" width="1224" height="1584" :loading="n === 1 ? 'eager' : 'lazy'" decoding="async" />
           </div>
         </div>
 
@@ -232,14 +232,22 @@ const hasResume = computed(() => !!media.resume)
             <button type="button" :disabled="pageOf(gkey(s, g, gi)) === pageCount(g)" @click="goPage(gkey(s, g, gi), g, pageOf(gkey(s, g, gi)) + 1)">Next &rarr;</button>
           </nav>
         </div>
+      </div>
+    </section>
 
-        <div v-if="s.id === 'video-samples'" class="afhim">
-          <div class="sample">
-            <img class="logo logo-light" :src="brand('darren-logo-light.webp')" width="640" height="205" alt="Darren Smith Painting PTY LTD logo" loading="lazy" decoding="async" />
-            <img class="logo logo-dark" :src="brand('darren-logo-dark.webp')" width="640" height="205" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <p>{{ content.webProject.text }}</p>
-          </div>
-          <a class="btn" :href="content.webProject.url" target="_blank" rel="noopener">Visit the site</a>
+    <section v-show="page === 'websites'" id="websites" class="sec">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Websites</h2></div></div>
+        <p class="prose">Websites I built from design to database.</p>
+        <div class="sites">
+          <article v-for="w in content.websites" :key="w.name" class="site">
+            <img v-if="w.logo" class="logo logo-light" :src="brand('darren-logo-light.webp')" width="640" height="205" :alt="w.name + ' logo'" loading="lazy" decoding="async" />
+            <img v-if="w.logo" class="logo logo-dark" :src="brand('darren-logo-dark.webp')" width="640" height="205" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <h3 v-else class="site-name">{{ w.name }}</h3>
+            <p>{{ w.text }}</p>
+            <p class="tags mono"><span v-for="t in w.tags" :key="t">{{ t }}</span></p>
+            <a v-if="w.url" class="btn solid" :href="w.url" target="_blank" rel="noopener">Visit the site</a>
+          </article>
         </div>
       </div>
     </section>
