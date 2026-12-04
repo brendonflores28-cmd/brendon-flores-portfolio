@@ -496,3 +496,10 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 /* about portrait */
 .about-side { display: grid; gap: 20px; align-content: start; }
 .about-photo { width: min(360px, 100%); max-width: none; border-radius: 20px; }
+
+/* about page: use the full width, bigger portrait */
+#about .wrap { width: min(1760px, 100% - 48px); }
+#about .two { grid-template-columns: minmax(280px, 0.9fr) 1.1fr; align-items: start; gap: clamp(24px, 5vw, 80px); }
+#about .about-photo { width: 100%; max-width: 620px; aspect-ratio: 4 / 5; }
+#about .prose { font-size: clamp(1.1rem, 1.5vw, 1.45rem); max-width: none; }
+@media (max-width: 860px) { #about .wrap { width: calc(100% - 28px); } #about .two { grid-template-columns: 1fr; } #about .about-photo { max-width: 420px; } }
