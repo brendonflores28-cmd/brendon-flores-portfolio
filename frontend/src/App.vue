@@ -94,7 +94,6 @@ function movePrev(e) {
 function onKey(e) {
   if (e.key === 'Escape') { menu.value = false; resumeOpen.value = false }
 }
-watch(resumeOpen, (v) => { document.documentElement.style.overflow = v ? 'hidden' : '' })
 
 let spy
 onMounted(() => {
@@ -223,10 +222,11 @@ const hasResume = computed(() => !!media.resume)
           <div class="resume-row">
             <p>{{ content.resume.text }}</p>
             <div class="btns">
-              <a class="btn solid" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
+              <button type="button" class="btn solid" :aria-expanded="resumeOpen" @click="resumeOpen = !resumeOpen">{{ resumeOpen ? 'Close resume' : 'Open resume' }}</button>
+              <a class="btn" :href="file(media.resume.file)" download="Brendon_Flores_Resume.pdf">Download PDF</a>
             </div>
           </div>
-          <div class="resume-pages">
+          <div v-if="resumeOpen" class="resume-pages">
             <img v-for="n in 2" :key="n" :src="file('files/resume-' + (n - 1) + '.webp')" :alt="'Resume page ' + n" width="1224" height="1583" loading="lazy" decoding="async" />
           </div>
         </div>
@@ -239,6 +239,15 @@ const hasResume = computed(() => !!media.resume)
             <button v-for="n in pageCount(g)" :key="n" type="button" :class="{ on: pageOf(gkey(s, g, gi)) === n }" :aria-current="pageOf(gkey(s, g, gi)) === n ? 'page' : null" @click="goPage(gkey(s, g, gi), g, n)">{{ n }}</button>
             <button type="button" :disabled="pageOf(gkey(s, g, gi)) === pageCount(g)" @click="goPage(gkey(s, g, gi), g, pageOf(gkey(s, g, gi)) + 1)">Next &rarr;</button>
           </nav>
+        </div>
+
+        <div v-if="s.id === 'video-samples'" class="afhim">
+          <div class="sample">
+            <img class="logo logo-light" :src="brand('darren-logo-light.webp')" width="640" height="205" alt="Darren Smith Painting PTY LTD logo" loading="lazy" decoding="async" />
+            <img class="logo logo-dark" :src="brand('darren-logo-dark.webp')" width="640" height="205" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <p>{{ content.webProject.text }}</p>
+          </div>
+          <a class="btn" :href="content.webProject.url" target="_blank" rel="noopener">Visit the site</a>
         </div>
       </div>
     </section>
@@ -256,14 +265,6 @@ const hasResume = computed(() => !!media.resume)
           </dl>
         </div>
         <div class="wrap">
-          <div class="afhim">
-            <div class="sample">
-              <img class="logo logo-light" :src="brand('darren-logo-light.webp')" width="640" height="205" alt="Darren Smith Painting PTY LTD logo" loading="lazy" decoding="async" />
-              <img class="logo logo-dark" :src="brand('darren-logo-dark.webp')" width="640" height="205" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-              <p>{{ content.webProject.text }}</p>
-            </div>
-            <a class="btn" :href="content.webProject.url" target="_blank" rel="noopener">Visit the site</a>
-          </div>
         </div>
       </section>
     </div>
