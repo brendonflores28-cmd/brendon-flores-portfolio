@@ -509,3 +509,14 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 #about .about-main .facts-big dt { font-size: clamp(2rem, 4vw, 3.4rem); }
 #about .about-photo { max-width: 440px; }
 #about .two { grid-template-columns: minmax(280px, 440px) 1fr; }
+
+/* phones: About stacks in one column (must stay after the desktop About rules) */
+@media (max-width: 860px) {
+  #about .wrap { width: calc(100% - 32px); }
+  #about .two { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #about .about-photo { width: 100%; max-width: 360px; margin-inline: auto; }
+  #about .about-main { gap: 20px; min-width: 0; }
+  #about .prose { font-size: 1.05rem; }
+  #about .about-main .facts-big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #about .about-main .facts-big div { padding: 14px; }
+}
