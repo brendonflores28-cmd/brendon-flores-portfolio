@@ -7,6 +7,8 @@ const open = ref(null)
 const current = computed(() => (open.value === null ? null : props.items[open.value]))
 const closeBtn = ref(null)
 let lastFocus = null
+// same-shaped images go in aligned rows; mixed shapes keep the masonry columns
+const even = computed(() => { const r = props.items.map((i) => i.w / i.h); return Math.max(...r) - Math.min(...r) < 0.02 })
 
 function show(i) {
   lastFocus = document.activeElement
@@ -39,7 +41,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="masonry">
+  <div :class="even ? 'even' : 'masonry'">
     <button v-for="(it, i) in items" :key="it.id" class="tile" :aria-label="(it.kind === 'video' ? 'Play ' : 'View ') + it.title" @click="show(i)">
       <span class="ph" :style="{ aspectRatio: it.w + ' / ' + it.h }">
         <img :src="url(it.kind === 'video' ? it.poster : it.grid)" :alt="it.title" :width="it.w" :height="it.h" loading="lazy" decoding="async" />

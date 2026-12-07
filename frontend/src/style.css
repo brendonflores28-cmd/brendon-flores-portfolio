@@ -520,3 +520,8 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
   #about .about-main .facts-big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   #about .about-main .facts-big div { padding: 14px; }
 }
+
+/* equal-shaped work: rows of 5 (2 on phones), so a page of 10 leaves no holes */
+.even { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.even .tile { margin: 0; }
+@media (max-width: 860px) { .even { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
