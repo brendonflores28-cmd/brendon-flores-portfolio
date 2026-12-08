@@ -525,3 +525,7 @@ a.crow:hover .ct, a.crow:hover .ct small { color: inherit; }
 .even { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .even .tile { margin: 0; }
 @media (max-width: 860px) { .even { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* long titles shorten with an ellipsis; the action label never wraps */
+.cap .cn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cap > span:last-child { flex: none; white-space: nowrap; }
