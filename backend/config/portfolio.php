@@ -96,6 +96,7 @@ return [
 
     'websites' => [
         ['name' => 'Darren Smith Painting', 'text' => 'A business website for a painting company, built to show the work and bring in enquiries.', 'tags' => ['Business website'], 'url' => 'https://www.darrensmithpainting.com.au/', 'logo' => true],
+        ['name' => 'My Portfolio and Resume', 'text' => 'My own portfolio website with my work and resume, designed and built by me.', 'tags' => ['Portfolio website'], 'url' => 'https://brendonflores.onrender.com/'],
     ],
 
     'services' => [
